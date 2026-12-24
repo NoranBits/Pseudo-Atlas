@@ -44,7 +44,7 @@ At revision `89f446ff1a345a2b5380ae9855874186a86597c3`, all 35 existing local co
 
 ## Design-to-implementation fidelity checks
 
-The following supplemental deterministic probes exposed limits in the above baseline. They are handoff acceptance examples; the production adapter has not been changed.
+The following supplemental deterministic probes exposed limits in the above baseline. They are handoff acceptance examples. The comment-layout case has since been implemented and isolated-tested; the other fidelity gaps remain open.
 
 | Case | Observed baseline | Required positive feedback |
 |---|---|---|
@@ -55,3 +55,8 @@ The following supplemental deterministic probes exposed limits in the above base
 | Strict blind handoff | Ordinary linguistic inspection strings may include native source fragments | Build an allowlisted semantic projection; do not give raw code, source map, original tests or comment hints to the reconstruction context. Incomplete cases must be blocked before a paid blind call. |
 
 Use the [integration contract](CONTRACT.md#planned-source-comment-and-intent-projection) and [host validation workflow](LANGUAGE-ONBOARDING-AND-BLIND-VALIDATION.md) to implement these checks when authorized. Model-based blind reconstruction, canonical persistence/retrieval, full cross-file resolution and real host runtime are not verified. Do not silently drop information to optimize token count.
+
+
+## Isolated comment-layout and self-inspection update
+
+The updated linguistic projection adds lossless comment events in source order without putting comments into behavioral instructions. Local tests cover Python, C++, TypeScript, TSX (including JSX comments), inline/block/header/trailing placement, exact UTF-8 byte spans, CRLF, strings containing comment delimiters, and the CLI output's preserved structural record identity. The source inventory now emits stable logical issue IDs and version-specific evidence with links to the maintenance procedure and fidelity criteria. See [development flow](DEVELOPMENT-FLOW.md#demand-driven-development-in-any-authorized-repository) for the read-only self-inspection commands. The isolated suite passed 42 tests on the comment-layout implementation snapshot. In a read-only self-inspection of the package, 12 Python files parsed, 10 produced rendered structural projections and 2 were explicitly PARTIAL (Nonlocal and Pass); all 22 ordinary source comments matched the tokenizer oracle in source order. The six JSON configuration files were explicitly unsupported as code-language input. No source was rewritten. New comment layout and issue inventory are isolated implementation evidence only, not a model benchmark, vector index, canonical database or Agent Host run. Do not equate complete comment extraction with complete behavior projection.

@@ -10,6 +10,8 @@ import tokenize
 
 from .operations import CATALOG, resolve_operation
 from .parser_config import REGISTRY
+from .comment_layout import extract_comments,source_without_comments,ordered_layout
+from .python_converter import digest
 
 BLOCKS = {"Module","translation_unit","program","compound_statement","statement_block",
           "else_clause","finally_clause","expression_statement","Expr"}
@@ -19,6 +21,7 @@ BRANCHED = {"MODULE","FUNCTION","ASYNC_FUNCTION","CLASS","STRUCT","NAMESPACE",
             "ASYNC_FOR","WHILE","DO_WHILE","TRY","TRY_GROUP","EXCEPTION_HANDLER",
             "SWITCH","CASE","MATCH","WITH","ASYNC_WITH","PREPROCESSOR_CONDITION"}
 MAX_SNIPPET = 240
+PROJECTION_SCHEMA_VERSION = 2
 
 
 def project_pseudocode(record: dict, source: str) -> dict:
@@ -31,7 +34,8 @@ def project_pseudocode(record: dict, source: str) -> dict:
     bindings = CATALOG["linguistic_projection"]["field_bindings"][key]
     templates = CATALOG["operations"]
     spans = record["source_map"]
-    source_lines = source.encode("utf-8").split(b"\n")
+    comments,comment_status=extract_comments(record,source)
+    source_lines=source_without_comments(source,comments)
     unknowns = []
     def text_of(n, limit=MAX_SNIPPET):
         if n is None:
@@ -196,7 +200,11 @@ def project_pseudocode(record: dict, source: str) -> dict:
             item["native_source_excerpt"]=text_of(n)
         return [item]
     instructions=render(record["structure"])
-    return {"status":"PARTIAL" if unknowns else "RENDERED_STRUCTURAL_PSEUDOCODE",
+    return {"status":"PARTIAL" if unknowns or comment_status!="EXTRACTED" else "RENDERED_STRUCTURAL_PSEUDOCODE",
             "language":"en","template_version":CATALOG["linguistic_projection"]["version"],
             "record_version_id":record["version_id"],"instructions":instructions,
-            "unknowns":unknowns}
+            "projection_schema_version":PROJECTION_SCHEMA_VERSION,
+            "projection_id":digest([record["version_id"],PROJECTION_SCHEMA_VERSION,CATALOG["linguistic_projection"]["version"]]),
+            "unknowns":unknowns,
+            "comment_status":comment_status,
+            "source_order":ordered_layout(instructions,spans,comments)}

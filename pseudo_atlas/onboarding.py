@@ -15,6 +15,7 @@ import json
 from .__main__ import candidates
 from .registry import convert_file
 from .operations import CATALOG
+from .python_converter import digest
 
 
 @dataclass(frozen=True)
@@ -50,24 +51,47 @@ def inventory(source: Path, project: str, revision: str) -> dict:
             key = (language, status, record.get("dependency", ""))
             entry = issues.setdefault(key, {"language": language, "kind": status,
                                             "syntax": None, "examples": []})
-            entry["examples"].append({"path": record["path"]})
+            entry["examples"].append({"path": record["path"], "status":status,
+                                      "version_id":record.get("version_id")})
         else:
             pseudo = record["pseudocode"]
             key = (language, "VERIFY_LINGUISTIC_FIDELITY")
             check = issues.setdefault(key, {"language": language,
                 "kind": "VERIFY_LINGUISTIC_FIDELITY", "syntax": None, "examples": []})
             check["examples"].append({"path": record["path"], "version_id": record["version_id"],
-                                      "projection_status": pseudo["status"]})
+                                      "projection_status": pseudo["status"],"parser":record["parser"]})
+            if pseudo.get("comment_status") == "PARTIAL":
+                key=(language,"COMMENT_EXTRACTION_PARTIAL")
+                entry=issues.setdefault(key,{"language":language,"kind":"COMMENT_EXTRACTION_PARTIAL","syntax":None,"examples":[]})
+                entry["examples"].append({"path":record["path"],"version_id":record["version_id"],"parser":record["parser"]})
             for unknown in pseudo.get("unknowns", []):
                 key = (language, "MISSING_LINGUISTIC_RULE", unknown["syntax"],
                        tuple(unknown["missing_slots"]))
                 entry = issues.setdefault(key, {"language": language,
                     "kind": "MISSING_LINGUISTIC_RULE", "syntax": unknown["syntax"],
                     "missing_slots": unknown["missing_slots"], "examples": []})
-                entry["examples"].append({"path": record["path"], "node_id": unknown["node_id"]})
+                entry["examples"].append({"path":record["path"],"version_id":record["version_id"],
+                    "parser":record["parser"],"node_id":unknown["node_id"],
+                    "source_span":record["source_map"].get(unknown["node_id"])})
+    # Stable within the same authorized project identity; exact revision and
+    # evidence are separately versioned, never interpreted as an authorization.
+    output=[]
+    for key,v in issues.items():
+        issue_id=digest(["pseudo_atlas_maintenance_issue",project,key])
+        kind=v["kind"]
+        question=("What documented rule is missing for "+v["syntax"]+"?"
+                  if kind=="MISSING_LINGUISTIC_RULE" else
+                  "What independent evidence confirms linguistic fidelity?"
+                  if kind=="VERIFY_LINGUISTIC_FIDELITY" else
+                  "What prevents verified comment extraction?"
+                  if kind=="COMMENT_EXTRACTION_PARTIAL" else
+                  "What approved capability or correction resolves "+kind+"?")
+        output.append({"issue_id":issue_id,"issue_version_id":digest([issue_id,revision,v["examples"]]),
+                       "question":question,"procedure_ref":"docs/DEVELOPMENT-FLOW.md#demand-driven-development-in-any-authorized-repository",
+                       "validation_ref":"docs/VALIDATION.md#design-to-implementation-fidelity-checks",**v})
     return {"project": project, "revision": revision, "files": all_count,
             "parser_status_counts": counts, "dictionary_version": CATALOG["mapping_version"],
-            "issues": [{"issue_id": str(i), **v} for i, v in enumerate(issues.values(), 1)],
+            "issues":output,
             "status": "INVENTORY_ONLY",
             "blind_reconstruction": "NOT_RUN"}
 
