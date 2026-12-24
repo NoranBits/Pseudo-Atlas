@@ -6,6 +6,8 @@ Local, language-independent source-code interpretation for developers and AI age
 
 [![Pseudo Atlas pipeline](docs/Pseudo-Atlas-Map.svg)](docs/CONTRACT.md)
 
+[PNG preview](docs/Pseudo-Atlas-Map.png)
+
 ## Quick start
 
 From the repository root with Python 3.10+:
