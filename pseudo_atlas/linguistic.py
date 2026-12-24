@@ -9,6 +9,7 @@ import io
 import tokenize
 
 from .operations import CATALOG, resolve_operation
+from .parser_config import REGISTRY
 
 BLOCKS = {"Module","translation_unit","program","compound_statement","statement_block",
           "else_clause","finally_clause","expression_statement","Expr"}
@@ -26,7 +27,7 @@ def project_pseudocode(record: dict, source: str) -> dict:
         return {"status": "UNAVAILABLE", "reason": record.get("status"), "instructions": []}
     language = record["language"]
     python = language == "python"
-    key = "typescript" if language == "tsx" else language
+    key = language
     bindings = CATALOG["linguistic_projection"]["field_bindings"][key]
     templates = CATALOG["operations"]
     spans = record["source_map"]
@@ -99,8 +100,10 @@ def project_pseudocode(record: dict, source: str) -> dict:
                 except (tokenize.TokenError, IndentationError):
                     pass
             return None
-        if language=="cpp":
+        if REGISTRY["adapters"][language]["signature_style"] == "cpp":
             return " ".join(x for k in ("type","declarator") if (x:=text_of(native(n,k)))) or None
+        if REGISTRY["adapters"][language]["signature_style"] != "name_parameters":
+            return None
         name=text_of(native(n,"name")) or "[anonymous]"
         parms=text_of(native(n,"parameters"))
         ret=text_of(native(n,"return_type"))

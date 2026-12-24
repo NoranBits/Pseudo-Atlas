@@ -55,7 +55,7 @@ def main():
                    for r in records]
     print(json.dumps({"schema_version": SCHEMA_VERSION, "records": records}, ensure_ascii=True,
                      allow_nan=False, separators=(",", ":")))
-    return 1 if any(r["status"] in {"PARSE_ERROR", "READ_ERROR", "MISSING_DEPENDENCY", "LIMIT_ERROR"}
+    return 1 if any(r["status"] in {"PARSE_ERROR", "READ_ERROR", "MISSING_DEPENDENCY", "PARSER_VERSION_MISMATCH", "LIMIT_ERROR"}
                     for r in records) else 0
 
 

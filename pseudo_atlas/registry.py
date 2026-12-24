@@ -3,12 +3,20 @@ from pathlib import Path
 from .python_converter import convert_python
 from .tree_sitter_converter import convert_cpp, convert_typescript, convert_tsx
 
-CONVERTERS = {".py": ("python", convert_python),
-              **{suffix: ("cpp", convert_cpp) for suffix in
-                 (".cpp", ".cc", ".cxx", ".c++", ".hpp", ".hh", ".hxx", ".inl", ".ipp")},
-              **{suffix: ("typescript", convert_typescript) for suffix in
-                 (".ts", ".mts", ".cts")},
-              ".tsx": ("tsx", convert_tsx)}
+from functools import partial
+from .parser_config import REGISTRY
+from .tree_sitter_converter import convert_tree_sitter, ParserVersionMismatch
+
+def build_converters(config=REGISTRY):
+    converters = {}
+    for language, adapter in config["adapters"].items():
+        converter = (convert_python if adapter["backend"] == "python_ast"
+                     else partial(convert_tree_sitter, language=language))
+        for suffix in adapter["extensions"]:
+            converters[suffix] = (language, converter)
+    return converters
+
+CONVERTERS = build_converters()
 KNOWN_UNSUPPORTED = {".h": "c_cpp", ".c": "c", ".js": "javascript",
                      ".rs": "rust", ".cs": "csharp", ".go": "go",
                      ".json": "json", ".toml": "toml"}
@@ -41,6 +49,9 @@ def convert_file(root: Path, file: Path, project: str, revision: str,
         return {"path": relative, "language": lang, "status": "MISSING_DEPENDENCY",
                 "dependency": exc.name,
                 "detail": "Install the explicitly pinned parser dependencies to enable this grammar."}
+    except ParserVersionMismatch as exc:
+        return {"path": relative, "language": lang, "status": "PARSER_VERSION_MISMATCH",
+                "detail": str(exc)}
     except SyntaxError as exc:
         return {"path": relative, "language": lang, "status": "PARSE_ERROR",
                 "line": exc.lineno, "error": exc.msg}

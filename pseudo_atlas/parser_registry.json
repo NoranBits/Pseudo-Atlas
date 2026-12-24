@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "core_package": "tree-sitter",
+  "packages": {
+    "tree-sitter": {
+      "version": "0.25.2",
+      "license": "MIT",
+      "notice": "LICENSES/tree-sitter-0.25.2-MIT.txt",
+      "notice_sha256": "1af0790543fffac99dd3bd290bf83ca963f4f8029065eb6f35638f4df863ae8e",
+      "upstream": "https://github.com/tree-sitter/py-tree-sitter"
+    },
+    "tree-sitter-cpp": {
+      "version": "0.23.4",
+      "license": "MIT",
+      "notice": "LICENSES/tree-sitter-cpp-0.23.4-MIT.txt",
+      "notice_sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1",
+      "upstream": "https://github.com/tree-sitter/tree-sitter-cpp"
+    },
+    "tree-sitter-typescript": {
+      "version": "0.23.2",
+      "license": "MIT",
+      "notice": "LICENSES/tree-sitter-typescript-0.23.2-MIT.txt",
+      "notice_sha256": "49bf33cf78ef5897e4e161ce1517df7de1ae5042a65b6bcfd44401e0fc606559",
+      "upstream": "https://github.com/tree-sitter/tree-sitter-typescript"
+    }
+  },
+  "adapters": {
+    "python": {
+      "backend": "python_ast",
+      "extensions": [
+        ".py"
+      ],
+      "signature_style": "python"
+    },
+    "cpp": {
+      "backend": "tree_sitter",
+      "extensions": [
+        ".cpp",
+        ".cc",
+        ".cxx",
+        ".c++",
+        ".hpp",
+        ".hh",
+        ".hxx",
+        ".inl",
+        ".ipp"
+      ],
+      "package": "tree-sitter-cpp",
+      "module": "tree_sitter_cpp",
+      "factory": "language",
+      "signature_style": "cpp"
+    },
+    "typescript": {
+      "backend": "tree_sitter",
+      "extensions": [
+        ".ts",
+        ".mts",
+        ".cts"
+      ],
+      "package": "tree-sitter-typescript",
+      "module": "tree_sitter_typescript",
+      "factory": "language_typescript",
+      "signature_style": "name_parameters"
+    },
+    "tsx": {
+      "backend": "tree_sitter",
+      "extensions": [
+        ".tsx"
+      ],
+      "package": "tree-sitter-typescript",
+      "module": "tree_sitter_typescript",
+      "factory": "language_tsx",
+      "signature_style": "name_parameters"
+    }
+  }
+}

@@ -20,6 +20,12 @@ The native tree retains exact node type, nesting, ordered children and field rol
 
 Parser identity includes core, grammar, mapping version and source hash on C++/TS. The native Python AST layout is preserved where possible; schema is now v2 and parser/mapping fingerprints change version IDs intentionally. Rebuild affected derived records; do not merge schema revisions. Node IDs are version-scoped; source map uses one-based rows and zero-based UTF-8 byte columns. C++ and TS require UTF-8 source. C++ header .h is ambiguous by default; use --cpp-headers only when project context justifies it. .hpp/.hh/.hxx etc. and .ts/.tsx/.mts/.cts supported directly.
 
+## Extending the parser registry
+
+The trusted repository registry `pseudo_atlas/parser_registry.json` declares each language, suffix, exact package version, import module/factory and license provenance. Its matching language dictionary remains separate. Add a new grammar only after verifying the exact package license and original notice, recording its SHA-256, official source and language dictionary mapping, and adding fixtures. MIT is the current approved license scope, not an assumption about every Tree-sitter grammar. Other licenses need review. Never install, import or activate a discovered package automatically; no target project controls this manifest.
+
+Run `python -m pseudo_atlas.parser_notices` to regenerate the optional pinned requirements and plaintext notices, and `python -m pseudo_atlas.parser_notices --check` to catch stale outputs. A registry entry is not a claim of full language coverage. Unknown signature styles and incomplete rules remain explicit; validate language-specific semantics separately.
+
 ## Invocation
 
 ```sh
@@ -33,7 +39,7 @@ An AI with approved local CLI access can call this command. Use the compact oper
 
 ## Current validation
 
-22 local tests (6 original + 7 multilingual + 4 dictionary and CLI + 5 linguistic projection) passed on installed pinned dependencies; equivalent fixture produces MODULE, FUNCTION, IF, COMPARE, RETURN, RETURN in Python/C++/TS. Tests cover macro and compound assignment, C++ headers, TSX/async/type syntax, parse errors, UTF-8 source spans, stable/different source identities, missing dependency status and no source execution. This is structural parsing, not verified C++ compilation, TS type checking, Unreal integration, whole-project symbol resolution or full behavioral pseudocode. No paid AI calls. See [third-party notices](../THIRD_PARTY_NOTICES.md).
+22 local tests (6 original + 7 multilingual + 4 dictionary and CLI + 5 linguistic projection) passed on installed pinned dependencies; equivalent fixture produces MODULE, FUNCTION, IF, COMPARE, RETURN, RETURN in Python/C++/TS. Tests cover macro and compound assignment, C++ headers, TSX/async/type syntax, parse errors, UTF-8 source spans, stable/different source identities, missing dependency status and no source execution. This is structural parsing, not verified C++ compilation, TS type checking, Unreal integration, whole-project symbol resolution or full behavioral pseudocode. No paid AI calls. See [third-party notices](../THIRD_PARTY_NOTICES.txt).
 
 Dictionary search: `python -m pseudo_atlas.dictionary --category control_flow`, `--op IF`, or `--language cpp --syntax binary_expression --operator ">"`. Converter supports `--view operations` to return compact operation records + necessary source-map spans without sending the complete native tree to an AI. Full and compact share version IDs. Example patterns are documentation, not a promise of runtime-equivalent translation.
 

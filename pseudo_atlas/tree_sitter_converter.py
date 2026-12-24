@@ -3,10 +3,16 @@ from __future__ import annotations
 
 from collections import Counter
 from hashlib import sha256
-from importlib.metadata import version
+from importlib import import_module
+from importlib.metadata import version, PackageNotFoundError
+from .parser_config import REGISTRY
 
 from .operations import MAPPING_VERSION, operation_index, mapping_fingerprint, resolve_operation
 from .python_converter import SCHEMA_VERSION, digest
+
+
+class ParserVersionMismatch(ValueError):
+    """The loaded distribution does not match the approved pin."""
 
 
 def convert_tree_sitter(source: str, path: str, project: str, revision: str,
@@ -14,15 +20,20 @@ def convert_tree_sitter(source: str, path: str, project: str, revision: str,
     if not project or not revision:
         raise ValueError("project and revision are required")
     from tree_sitter import Language, Parser
-    if language == "cpp":
-        import tree_sitter_cpp as grammar
-        spec, package = grammar.language(), "tree-sitter-cpp"
-    elif language in ("typescript", "tsx"):
-        import tree_sitter_typescript as grammar
-        spec = grammar.language_tsx() if language == "tsx" else grammar.language_typescript()
-        package = "tree-sitter-typescript"
-    else:
+    adapter = REGISTRY["adapters"].get(language)
+    if not adapter or adapter["backend"] != "tree_sitter":
         raise ValueError("unsupported grammar")
+    package = adapter["package"]
+    for dependency in (REGISTRY["core_package"], package):
+        expected = REGISTRY["packages"][dependency]["version"]
+        try:
+            actual = version(dependency)
+        except PackageNotFoundError as exc:
+            raise ModuleNotFoundError(name=dependency) from exc
+        if actual != expected:
+            raise ParserVersionMismatch(f"{dependency}: expected {expected}, found {actual}")
+    grammar = import_module(adapter["module"])
+    spec = getattr(grammar, adapter["factory"])()
     native_language = Language(spec)
     parser = Parser(native_language)
     data = source.encode("utf-8") if raw is None else raw
