@@ -12,7 +12,7 @@ A local, language-independent source-code interpretation module for [Raven AI Co
 - [Measured validation](docs/VALIDATION.md) — tested fixture and limitations.
 - [Integration contract](docs/CONTRACT.md) — canonical IR, source locations, coverage and Raven handoff.
 - [Language onboarding and blind reconstruction](docs/LANGUAGE-ONBOARDING-AND-BLIND-VALIDATION.md) — AI-neutral fidelity validation workflow (not yet benchmarked).
-- [Development flow](docs/DEVELOPMENT-FLOW.md) — planned language adapters, validation gates and self-tests.
+- [Development flow](docs/DEVELOPMENT-FLOW.md) — demand-driven adapter development, validation gates and self-tests.
 
 ## Working base language adapters
 
@@ -42,11 +42,11 @@ JSON is written to stdout; original files are not overwritten. Only explicitly s
 
 ## Status and roadmap
 
-Python, C++ and TypeScript/TSX structural adapters passed 35 local tests; common operations, separate language dictionaries, native tree, exact spans and explicit error states are verified on synthetic fixtures. Full cross-file symbol/dependency resolution, incremental hash checkpoints, file/folder/project rollups and Raven Memory Engine import are not yet implemented. A language registration is not proof its converter works.
+Python, C++ and TypeScript/TSX structural adapters have [revision-specific isolated evidence](docs/VALIDATION.md#most-recent-isolated-baseline); common operations, separate language dictionaries, native tree, exact spans and explicit error states are verified on synthetic fixtures. Full cross-file symbol/dependency resolution, incremental hash checkpoints, file/folder/project rollups and Raven Memory Engine import are not yet implemented. A language registration is not proof its converter works.
 
 The shared dictionary contains English concepts; `pseudo_atlas/languages/` stores individual language grammar/context/field mappings and language-specific concepts. Start an inventory with `python -m pseudo_atlas.onboarding <source> --project <id> --revision <rev>`. The host can call `onboarding.run_cycle` with its authorized learning and independent validation functions; bounded round-robin retry control is tested with simulated callbacks, not a live model. No automatic AI dispatch or blind benchmark is implemented by the CLI itself.
 
-Next: expand version-matched parser rules and resolve symbols/graph evidence, incremental refresh, generated views and verified import adapter. See [operation dictionary](pseudo_atlas/operation_dictionary.json), [language adapters](docs/LANGUAGE-ADAPTERS.md) and [third-party notices](THIRD_PARTY_NOTICES). No automatic converter installation, paid model or remote call. Raven's selected design backend is SurrealDB; Pseudo Atlas does not require its own second canonical database.
+Next: [source-comment and intent projection](docs/CONTRACT.md#planned-source-comment-and-intent-projection), [linguistic fidelity preflight](docs/VALIDATION.md#design-to-implementation-fidelity-checks), expand version-matched parser rules and resolve symbols/graph evidence, incremental refresh, generated views and verified import adapter. See [operation dictionary](pseudo_atlas/operation_dictionary.json), [language adapters](docs/LANGUAGE-ADAPTERS.md) and [third-party notices](THIRD_PARTY_NOTICES). No automatic converter installation, paid model or remote call. Raven's selected design backend is SurrealDB; Pseudo Atlas does not require its own second canonical database.
 
 [Parent architecture](https://github.com/NoranBits/Raven-AI-Company) · [Converter design](https://github.com/NoranBits/Raven-AI-Company/blob/main/Knowledge-Builder/Deterministic-Linguistic-Converter.md)
 

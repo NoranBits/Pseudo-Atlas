@@ -22,18 +22,31 @@ flowchart TD
 
 ## Implementation and measurement gates
 
-1. Validate existing Python converter against regression fixtures, source preservation, docs, errors and reproducible identity.
+1. Validate the existing adapters and deterministic linguistic projection against [fidelity examples](VALIDATION.md#design-to-implementation-fidelity-checks), source preservation, errors and reproducible identity. Add the separate [source-comment projection](CONTRACT.md#planned-source-comment-and-intent-projection) without changing canonical operation meanings.
 2. Select one additional language required by an authorized real project. Verify parser and grammar licenses and pins, map syntax constructs to shared IR while preserving native fields and source spans, compare with known fixtures.
 3. Add cross-file symbol/dependency resolution, hierarchy and coverage. Distinguish proven static edges from uncertain dynamic dispatch. Rebuild affected records only on revision/hash changes.
 4. Produce versioned export packets for Raven. Pseudo Atlas owns source interpretation; Raven Memory Engine owns canonical storage, scoped retrieval and context budget. A standalone cache is only a derivation or isolated workspace.
 5. Log begin/end with UTC timestamp and monotonic duration, revision, converter version, files/nodes parsed, unsupported/errors, output bytes, and evidence. Test speed and memory based on actual environment, no invented benchmarks. Compare same fixtures before/after; never sacrifice correctness for compression or speed. No LLM tokens for deterministic parsing; separately record actual provider usage if optional semantic explanation is used.
 
-Python, C++ and TypeScript/TSX structural converters, dictionary and registry are implemented and verified on local fixtures (35 tests). Cross-file resolution, incremental rollups and memory integration remain unimplemented. See [Raven universal contract](https://github.com/NoranBits/Raven-AI-Company/blob/main/Architecture/Implementation-Runbook.md).
+Python, C++ and TypeScript/TSX structural converters, dictionary and registry are implemented and verified on local fixtures; see [isolated evidence](VALIDATION.md#most-recent-isolated-baseline). Cross-file resolution, incremental rollups and memory integration remain unimplemented. See [Raven universal contract](https://github.com/NoranBits/Raven-AI-Company/blob/main/Architecture/Implementation-Runbook.md).
 
 For language onboarding and held-out fidelity testing, use the [blind reconstruction workflow](LANGUAGE-ONBOARDING-AND-BLIND-VALIDATION.md). This gate is specified, not yet benchmarked.
 
 The local onboarding inventory and bounded round-robin controller are implemented. Host learning and isolated evaluator callbacks remain required; controller fixtures simulate them without paid model calls.
 
+
+## Demand-driven development in any authorized repository
+
+The Agent Host starts with the owner's goal, approved roots, exact source revision and resource limits. A repository does not need to use a particular language, framework, engine or vendor. Attaching Pseudo Atlas alone neither starts work nor authorizes upgrades.
+
+1. Inventory source languages, parser versions, scope and actual goal-relevant files; skip generated/vendor/sensitive or excluded paths. Reuse the pinned registry and compatible mappings. A recognized but unavailable language or construct is an explicit capability gap, not an instruction to install tools.
+2. First run the deterministic existing adapter for the requested subset. Capture exact source-backed unknowns, incomplete projection slots, unresolved references and measurable coverage. Deduplicate gaps by language, parser/mapping version, native construct and context. Only select issues that block or materially improve the current goal.
+3. For an authorized development task, the Agent Host creates a bounded candidate: choose the existing parser or approved new dependency, reuse shared dictionary concepts, add only language-specific mapping/metadata where needed, and retain the prior accepted version. Use version-matched official evidence; never infer missing semantics from guesswork.
+4. Verify the smallest positive/negative fixture, existing affected regressions, exact span and identity preservation, licensing, and the [fidelity preflight](VALIDATION.md#design-to-implementation-fidelity-checks). For claimed semantic reconstruction, also use the separate authorized blind evaluator. Do not equate an illustrative test or mock host with actual runtime proof.
+5. On accepted scope, save the candidate's source, dictionary, parser registry and test evidence in the versioned Pseudo Atlas repository; update the Raven pin only when authorized. Preserve the host repository's source and instructions. On failure keep the accepted implementation, record the gap and stop/defer within the existing bounded onboarding loop.
+6. Reprocess only affected source records, summaries, indexes and references for the exact accepted revision, then compare coverage and actual cost to the previous run. Use deterministic work first; do not generate a new agent, model call, dependency or repeated check when an existing verified path suffices.
+
+The reusable adapter and dictionary improve through accepted evidence from different projects; the host-specific source, secrets, prompts and run records remain scoped to their authorized workspace. Continuous development means change- or task-driven iteration, not an unattended infinite learning loop. Agent Host capability/permission, budget, cancellation, real execution, evaluator isolation and durable memory integration are part of the future Raven contracts, not assumed present now.
 
 ## Change-driven maintenance
 
