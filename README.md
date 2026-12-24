@@ -1,26 +1,40 @@
 # Pseudo Atlas
 
-A Raven AI Company helyi, nyelvfüggetlen forráskód-értelmező modulja. **Nem fordítja futtatható kóddá és nem változtatja meg az eredetit.** A cél az AI számára tömör, visszaellenőrizhető kódmemória. Nincs szerver, fizetős modellhívás vagy külső függőség az első Python-konverterhez.
+A local, language-independent source-code interpretation module for [Raven AI Company](https://github.com/NoranBits/Raven-AI-Company).
 
-## Első működő egység
+**Pseudo Atlas never executes, rewrites or replaces the original source.** It builds an AI-readable, traceable structural representation. The initial Python converter uses only the standard library; no server, paid model call or external dependency.
 
-Python 3.10+ standard library parser → strukturált JSON és külön source map. Minden AST mező és sorrend megmarad, több közös op-típus mellett az eredeti AST típus is szerepel. A pontos forrás és docstring visszakereshető. A strukturális nézet nem állítja, hogy a futási vagy üzleti jelentés teljesen ismert.
+[![Pseudo Atlas pipeline](docs/Pseudo-Atlas-Map.svg)](docs/CONTRACT.md)
+
+## Start here
+
+- [START.md](START.md) — platform-neutral AI entrypoint, implementation and measurement workflow.
+- [Integration contract](docs/CONTRACT.md) — canonical IR, source locations, coverage and Raven handoff.
+- [Development flow](docs/DEVELOPMENT-FLOW.md) — planned language adapters, validation gates and self-tests.
+
+## Working first component
+
+Python 3.10+ standard library parser → structured JSON and separate source map. All AST fields and evaluation order are preserved as represented by the parser; shared operation types coexist with native AST types. Exact source locations and docstrings remain traceable. Structural output does not prove complete business meaning or runtime behavior.
 
 ```sh
 python -m pseudo_atlas example.py --project example --revision working-tree
 python -m unittest discover -s tests -v
 ```
 
-A JSON a stdout-ra kerül, nem írja felül a forrást. Csak az explicit megadott fájlra vagy mappára dolgozik; a mappában nem követ szimbolikus linket, kihagyja az ismert generált/rejtett mappákat. Match-elhető, de még nem implementált nyelv: UNSUPPORTED. Parse hiba: PARSE_ERROR, nem rejtett siker. Ne futtass titkokat tartalmazó vagy nem engedélyezett forráson. A generált tartalom a forrás értékét megőrizheti.
+JSON is written to stdout; original files are not overwritten. Only explicitly selected files or folders are processed. Directory traversal does not follow symbolic links and skips known generated/hidden folders. Recognized but unimplemented languages return UNSUPPORTED; parsing errors return PARSE_ERROR. Do not process secrets or unauthorized sources. Generated data may retain source literals.
 
-## Felépítés
+## Repository structure
 
-- `pseudo_atlas/registry.py` — verziózott konverter-nyilvántartás, nyelvfelismerés.
-- `pseudo_atlas/python_converter.py` — AST-alapú normalizálás.
-- `pseudo_atlas/__main__.py` — helyi parancssori belépési pont.
-- `docs/CONTRACT.md` — integrációs határ, további modulok.
-- `tests/` — determinisztikus regressziós próbák.
+- `pseudo_atlas/registry.py` — versioned converter registry and language detection.
+- `pseudo_atlas/python_converter.py` — AST-based normalization.
+- `pseudo_atlas/__main__.py` — local CLI.
+- `docs/CONTRACT.md` — integration boundary and planned components.
+- `tests/` — deterministic regression tests.
 
-További: szabálytáblák JavaScript/C++ stb., szimbólum- és függőségi feloldás, coverage, inkrementális hash-checkpoint, file/folder/project rollup, Markdown projection, RAG import adapter. Semmilyen automatikus új converter telepítés, modell vagy remote hívás nem történik. 
+## Status and roadmap
 
-Kapcsolat: [Raven AI Company](https://github.com/NoranBits/Raven-AI-Company), [konverterterv](https://github.com/NoranBits/Raven-AI-Company/blob/main/Knowledge-Builder/Deterministic-Linguistic-Converter.md).
+The existing Python converter passed all six isolated tests and the CLI produced readable JSON. It does **not** yet implement the full multi-language package, Tree-sitter integration, cross-file symbol/dependency resolution, source coverage, incremental hash checkpoints, file/folder/project rollups or Raven Memory Engine import. A language registration is not proof its converter works.
+
+Next: version-matched per-language parser adapters (Tree-sitter is a candidate), unified operations with native syntax preservation, exact source identity, graph evidence, incremental refresh, generated Markdown/JSON views and a verified import adapter. No automatic converter installation, paid model or remote call. Raven's selected design backend is SurrealDB; Pseudo Atlas does not require its own second canonical database.
+
+[Parent architecture](https://github.com/NoranBits/Raven-AI-Company) · [Converter design](https://github.com/NoranBits/Raven-AI-Company/blob/main/Knowledge-Builder/Deterministic-Linguistic-Converter.md)
