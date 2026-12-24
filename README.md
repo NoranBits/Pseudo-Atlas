@@ -48,3 +48,7 @@ The shared dictionary contains English concepts; `pseudo_atlas/languages/` store
 Next: expand version-matched parser rules and resolve symbols/graph evidence, incremental refresh, generated views and verified import adapter. See [operation dictionary](pseudo_atlas/operation_dictionary.json), [language adapters](docs/LANGUAGE-ADAPTERS.md) and [third-party notices](THIRD_PARTY_NOTICES.md). No automatic converter installation, paid model or remote call. Raven's selected design backend is SurrealDB; Pseudo Atlas does not require its own second canonical database.
 
 [Parent architecture](https://github.com/NoranBits/Raven-AI-Company) · [Converter design](https://github.com/NoranBits/Raven-AI-Company/blob/main/Knowledge-Builder/Deterministic-Linguistic-Converter.md)
+
+## License
+
+[Proprietary — all rights reserved](LICENSE). Pseudo Atlas is a private first-party module; no public source license or redistribution grant. The optional MIT parser packages remain separately licensed ([notices](THIRD_PARTY_NOTICES.md)).

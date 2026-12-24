@@ -1,0 +1,11 @@
+Pseudo Atlas — proprietary software
+
+Copyright (c) 2026 NoranBits. All rights reserved.
+
+The original Pseudo Atlas software, its implementation, language dictionaries, tests, documentation and other original materials are private and proprietary to the extent of rights held by the copyright owner. No general public license is granted. Except as permitted by applicable law or separately authorized in writing by the relevant rights holder, no permission is granted to use, reproduce, modify, distribute, sublicense or commercially exploit these proprietary materials.
+
+An authorized Raven integration or private repository access does not itself authorize public redistribution or sublicensing of Pseudo Atlas. Separate written licensing terms are required for third-party distribution or use beyond expressly authorized scope.
+
+This notice does not claim ownership of third-party material, restrict rights independently granted under upstream licenses, or alter applicable legal exceptions. The separately identified optional Tree-sitter packages retain their original MIT terms; see THIRD_PARTY_NOTICES.md and LICENSES/.
+
+No public release is authorized by this notice.
