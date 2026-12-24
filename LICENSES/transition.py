@@ -38,13 +38,13 @@ def eligible(entry,today):
     return today >= validate_entry(entry)
 class Api:
     def __init__(self,repo,token):
-        if not re.fullmatch(r"NoranBits/(Raven-AI-Company|Pseudo-Atlas)",repo):
+        if not re.fullmatch(r"NoranBits/Pseudo-Atlas",repo):
             raise ValueError("Unexpected repository")
         self.base="https://api.github.com/repos/"+repo
         self.token=token
     def call(self,path,method="GET",payload=None,missing=False):
         req=urllib.request.Request(self.base+path,data=None if payload is None else json.dumps(payload).encode(),
-            method=method,headers={"Authorization":"Bearer "+self.token,"Accept":"application/vnd.github+json","Content-Type":"application/json","User-Agent":"Raven-license-transition"})
+            method=method,headers={"Authorization":"Bearer "+self.token,"Accept":"application/vnd.github+json","Content-Type":"application/json","User-Agent":"Pseudo-Atlas-license-transition"})
         try:
             with urllib.request.urlopen(req,timeout=30) as resp:return json.load(resp)
         except urllib.error.HTTPError as error:

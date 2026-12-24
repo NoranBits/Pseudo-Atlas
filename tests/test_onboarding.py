@@ -57,7 +57,7 @@ class OnboardingTests(unittest.TestCase):
     def test_stable_issue_identity_and_versioned_evidence(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
-            (root/"a.py").write_text("def f():\n    pass\n")
+            (root/"a.py").write_text("def f():\n    assert True\n")
             first=inventory(root,"fixture","r1")
             (root/"0.rs").write_text("fn main() {}")
             second=inventory(root,"fixture","r2")
@@ -65,12 +65,21 @@ class OnboardingTests(unittest.TestCase):
             b=next(x for x in second["issues"] if x["kind"]=="MISSING_LINGUISTIC_RULE")
             self.assertEqual(a["issue_id"],b["issue_id"])
             self.assertNotEqual(a["issue_version_id"],b["issue_version_id"])
-            self.assertEqual(a["syntax"],"Pass")
-            self.assertIn("Pass",a["question"])
-            self.assertEqual(a["examples"][0]["source_span"],[2,4,2,8])
+            self.assertEqual(a["syntax"],"Assert")
+            self.assertIn("Assert",a["question"])
+            self.assertEqual(a["examples"][0]["source_span"],[2,4,2,15])
             self.assertTrue(a["examples"][0]["version_id"])
             self.assertTrue(a["procedure_ref"])
             self.assertTrue(a["validation_ref"])
+
+    def test_truncation_is_distinct_from_missing_mapping(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "a.py").write_text("def f():\n    return " + repr("x" * 400))
+            issues = inventory(root, "fixture", "r1")["issues"]
+            issue = next(x for x in issues if x["kind"] == "EXCERPT_TRUNCATED")
+            self.assertIn("bounded, faithful projection", issue["question"])
+            self.assertFalse(any(x["kind"] == "MISSING_LINGUISTIC_RULE" for x in issues))
 
     def test_retry_fairness_and_evidence_gate(self):
         order = []

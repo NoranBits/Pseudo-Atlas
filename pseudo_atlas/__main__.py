@@ -31,7 +31,10 @@ def main():
     parser.add_argument("--cpp-headers", action="store_true", help="Explicitly treat ambiguous .h headers as C++")
     parser.add_argument("--view", choices=("full", "operations", "pseudocode"), default="full",
                         help="Full native structure, compact operation index, or English pseudocode")
+    parser.add_argument("--max-snippet", type=int, help="Pseudocode excerpt limit (default 240; 1–100000).")
     args = parser.parse_args()
+    if args.max_snippet is not None and (args.view != "pseudocode" or not 1 <= args.max_snippet <= 100_000):
+        parser.error("--max-snippet requires --view pseudocode and a limit between 1 and 100000")
     if args.source.is_symlink():
         parser.error("symlink input is not supported")
     source = args.source.resolve()
@@ -39,7 +42,7 @@ def main():
         parser.error("source does not exist")
     root = source if source.is_dir() else source.parent
     files = candidates(root) if source.is_dir() else [source]
-    records = [convert_file(root, p, args.project, args.revision, cpp_headers=args.cpp_headers, linguistic=args.view == "pseudocode") for p in files]
+    records = [convert_file(root, p, args.project, args.revision, cpp_headers=args.cpp_headers, linguistic=args.view == "pseudocode", max_snippet=args.max_snippet) for p in files]
     if args.view == "operations":
         def compact(record):
             r = {k: v for k, v in record.items() if k not in {"structure", "source_map", "coverage"}}

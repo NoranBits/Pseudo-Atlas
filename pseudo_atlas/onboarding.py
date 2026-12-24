@@ -28,7 +28,7 @@ class Limits:
             raise ValueError("Attempt limits must be positive")
 
 
-def inventory(source: Path, project: str, revision: str) -> dict:
+def inventory(source: Path, project: str, revision: str, *, max_snippet: int | None = None) -> dict:
     """Read only requested source; produce deduplicated, traceable work items."""
     if source.is_symlink() or not source.exists():
         raise ValueError("Source must exist and must not be a symlink")
@@ -39,7 +39,7 @@ def inventory(source: Path, project: str, revision: str) -> dict:
     counts = {}
     all_count = 0
     for f in files:
-        record = convert_file(root, f, project, revision, linguistic=True)
+        record = convert_file(root, f, project, revision, linguistic=True, max_snippet=max_snippet)
         language = record["language"]
         if language == "unknown" or language in {"json", "toml"}:
             continue
@@ -65,10 +65,11 @@ def inventory(source: Path, project: str, revision: str) -> dict:
                 entry=issues.setdefault(key,{"language":language,"kind":"COMMENT_EXTRACTION_PARTIAL","syntax":None,"examples":[]})
                 entry["examples"].append({"path":record["path"],"version_id":record["version_id"],"parser":record["parser"]})
             for unknown in pseudo.get("unknowns", []):
-                key = (language, "MISSING_LINGUISTIC_RULE", unknown["syntax"],
-                       tuple(unknown["missing_slots"]))
+                kind = ("EXCERPT_TRUNCATED" if "source_excerpt_truncated" in unknown["missing_slots"]
+                        else "MISSING_LINGUISTIC_RULE")
+                key = (language, kind, unknown["syntax"], tuple(unknown["missing_slots"]))
                 entry = issues.setdefault(key, {"language": language,
-                    "kind": "MISSING_LINGUISTIC_RULE", "syntax": unknown["syntax"],
+                    "kind": kind, "syntax": unknown["syntax"],
                     "missing_slots": unknown["missing_slots"], "examples": []})
                 entry["examples"].append({"path":record["path"],"version_id":record["version_id"],
                     "parser":record["parser"],"node_id":unknown["node_id"],
@@ -81,6 +82,8 @@ def inventory(source: Path, project: str, revision: str) -> dict:
         kind=v["kind"]
         question=("What documented rule is missing for "+v["syntax"]+"?"
                   if kind=="MISSING_LINGUISTIC_RULE" else
+                  "What bounded, faithful projection can replace the truncated excerpt for "+v["syntax"]+"?"
+                  if kind=="EXCERPT_TRUNCATED" else
                   "What independent evidence confirms linguistic fidelity?"
                   if kind=="VERIFY_LINGUISTIC_FIDELITY" else
                   "What prevents verified comment extraction?"
@@ -157,8 +160,11 @@ def main():
     p.add_argument("source", type=Path)
     p.add_argument("--project", required=True)
     p.add_argument("--revision", required=True)
+    p.add_argument("--max-snippet", type=int, help="Match the pseudocode excerpt limit used for inspection.")
     a = p.parse_args()
-    print(json.dumps(inventory(a.source, a.project, a.revision), indent=2))
+    if a.max_snippet is not None and not 1 <= a.max_snippet <= 100_000:
+        p.error("--max-snippet must be between 1 and 100000")
+    print(json.dumps(inventory(a.source, a.project, a.revision, max_snippet=a.max_snippet), indent=2))
     return 0
 
 

@@ -15,29 +15,30 @@ from .python_converter import digest
 
 BLOCKS = {"Module","translation_unit","program","compound_statement","statement_block",
           "else_clause","finally_clause","expression_statement","Expr"}
-EXPRESSION_ONLY = {"REFERENCE","LITERAL","BINARY","UNARY","COMPARE","TOKEN"}
 BRANCHED = {"MODULE","FUNCTION","ASYNC_FUNCTION","CLASS","STRUCT","NAMESPACE",
             "INTERFACE","ENUM","TEMPLATE","LAMBDA","FOR","FOR_RANGE","FOR_ITERATION",
             "ASYNC_FOR","WHILE","DO_WHILE","TRY","TRY_GROUP","EXCEPTION_HANDLER",
             "SWITCH","CASE","MATCH","WITH","ASYNC_WITH","PREPROCESSOR_CONDITION"}
 MAX_SNIPPET = 240
-PROJECTION_SCHEMA_VERSION = 2
+PROJECTION_SCHEMA_VERSION = 3
 
 
-def project_pseudocode(record: dict, source: str) -> dict:
+def project_pseudocode(record: dict, source: str, *, max_snippet: int = MAX_SNIPPET) -> dict:
     """Project scoped, explicit descriptions; store full structure separately."""
+    if not 1 <= max_snippet <= 100_000:
+        raise ValueError("max_snippet must be between 1 and 100000")
     if record.get("status") != "PARSED":
         return {"status": "UNAVAILABLE", "reason": record.get("status"), "instructions": []}
     language = record["language"]
     python = language == "python"
-    key = language
-    bindings = CATALOG["linguistic_projection"]["field_bindings"][key]
+    bindings = CATALOG["linguistic_projection"]["field_bindings"][language]
     templates = CATALOG["operations"]
     spans = record["source_map"]
     comments,comment_status=extract_comments(record,source)
     source_lines=source_without_comments(source,comments)
     unknowns = []
-    def text_of(n, limit=MAX_SNIPPET):
+    truncated = set()
+    def text_of(n, limit=max_snippet):
         if n is None:
             return None
         if isinstance(n, str):
@@ -56,7 +57,14 @@ def project_pseudocode(record: dict, source: str) -> dict:
         else:
             raw=b"\n".join([source_lines[a-1][b:]]+source_lines[a:c-1]+[source_lines[c-1][:d]])
         val=raw.decode("utf-8").strip()
-        return val if len(val)<=limit else val[:limit]+"… [see source]"
+        if len(val) > limit:
+            nid = n["node_id"]
+            if nid not in truncated:
+                unknowns.append({"node_id": nid, "syntax": n["syntax"],
+                                 "missing_slots": ["source_excerpt_truncated"]})
+                truncated.add(nid)
+            return val[:limit]+"… [see source]"
+        return val
     def named(n):
         if python:
             return [v for k,v in n.items() if k not in ("node_id","op","syntax")
@@ -78,8 +86,7 @@ def project_pseudocode(record: dict, source: str) -> dict:
         return None
     def signature(n):
         if python:
-            # Tokenize exact function span to preserve defaults, annotations,
-            # keyword-only arguments and multiline signatures without evaluating them.
+            # Preserve the exact declaration header without evaluating it.
             loc=spans.get(n["node_id"])
             if loc:
                 first,col,last,endcol=loc
@@ -100,6 +107,8 @@ def project_pseudocode(record: dict, source: str) -> dict:
                                     return header[len("async def "):]
                                 if header.startswith("def "):
                                     return header[len("def "):]
+                                if header.startswith("class "):
+                                    return header[len("class "):]
                                 break
                 except (tokenize.TokenError, IndentationError):
                     pass
@@ -138,8 +147,10 @@ def project_pseudocode(record: dict, source: str) -> dict:
         if name=="value" and val is None and n.get("op")=="RETURN":
             return "without a value"
         s=text_of(val)
-        if name=="condition" and s and s.startswith("(") and s.endswith(")"):
-            # Only display parentheses are normalized; exact source remains in map.
+        if (name == "condition" and not python and isinstance(val, dict)
+                and val["syntax"] in {"condition_clause", "parenthesized_expression"}
+                and s and s.startswith("(") and s.endswith(")")):
+            # Strip only a parser-confirmed wrapper.
             s=s[1:-1].strip()
         return s
     def native_op(n):
@@ -177,6 +188,32 @@ def project_pseudocode(record: dict, source: str) -> dict:
             unknowns.append({"node_id":n["node_id"],"syntax":syntax,"missing_slots":missing})
         item={"node_id":n["node_id"],"op":op,"category":spec["category"],
               "text":t["text"].format(**vals),"branches":[]}
+        if python and syntax in {"FunctionDef", "AsyncFunctionDef", "ClassDef"}:
+            if syntax == "ClassDef":
+                header = signature(n)
+                if header is None:
+                    unknowns.append({"node_id": n["node_id"], "syntax": syntax,
+                                     "missing_slots": ["class_header"]})
+                else:
+                    item["text"] = f"Define the class {header}."
+            decorators = n.get("decorator_list", [])
+            if decorators:
+                values = [text_of(d) for d in decorators]
+                if any(v is None for v in values):
+                    unknowns.append({"node_id": n["node_id"], "syntax": syntax,
+                                     "missing_slots": ["decorators"]})
+                else:
+                    item["decorators"] = {"evaluation_order": values,
+                                          "application_order": list(reversed(values))}
+        elif not python and op in {"CLASS", "STRUCT", "INTERFACE"}:
+            heritage = [text_of(c) for c in named(n) if c["syntax"] in
+                        {"base_class_clause", "class_heritage", "extends_type_clause"}]
+            if heritage:
+                if any(v is None for v in heritage):
+                    unknowns.append({"node_id":n["node_id"],"syntax":syntax,
+                                     "missing_slots":["class_heritage"]})
+                else:
+                    item["native_heritage"] = heritage
         if op=="MODULE":
             children=n.get("body",[]) if python else named(n)
             item["branches"].append({"branch":"body","instructions":render(children)})
@@ -200,11 +237,14 @@ def project_pseudocode(record: dict, source: str) -> dict:
             item["native_source_excerpt"]=text_of(n)
         return [item]
     instructions=render(record["structure"])
+    for issue in unknowns:
+        issue["source_span"] = spans.get(issue["node_id"])
     return {"status":"PARTIAL" if unknowns or comment_status!="EXTRACTED" else "RENDERED_STRUCTURAL_PSEUDOCODE",
             "language":"en","template_version":CATALOG["linguistic_projection"]["version"],
             "record_version_id":record["version_id"],"instructions":instructions,
             "projection_schema_version":PROJECTION_SCHEMA_VERSION,
-            "projection_id":digest([record["version_id"],PROJECTION_SCHEMA_VERSION,CATALOG["linguistic_projection"]["version"]]),
+            "max_snippet":max_snippet,
+            "projection_id":digest([record["version_id"],PROJECTION_SCHEMA_VERSION,CATALOG["linguistic_projection"]["version"],max_snippet]),
             "unknowns":unknowns,
             "comment_status":comment_status,
             "source_order":ordered_layout(instructions,spans,comments)}

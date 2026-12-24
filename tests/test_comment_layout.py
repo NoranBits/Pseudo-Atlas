@@ -97,6 +97,12 @@ class CommentLayoutTests(unittest.TestCase):
             _,p=self.convert("f.py",src)
             self.comments(p,src,["# only"] if "\r" not in src else ["# unicode é","# second"])
 
+    def test_ref_unresolved_without_symbol_resolver(self):
+        _, p = self.convert("a.py", "# REF: module.symbol\nx = 1\n")
+        comment = next(e for e in p["source_order"] if e["kind"] == "COMMENT")
+        self.assertEqual(comment["marker"], "REF")
+        self.assertEqual(comment["reference_status"], "UNRESOLVED")
+
     def test_cli_retains_layout_and_id(self):
         with tempfile.TemporaryDirectory() as folder:
             import subprocess,sys
@@ -106,7 +112,7 @@ class CommentLayoutTests(unittest.TestCase):
             full=json.loads(subprocess.check_output(command))["records"][0]
             presented=json.loads(subprocess.check_output(command+["--view","pseudocode"]))["records"][0]
             self.assertEqual(full["version_id"],presented["version_id"])
-            self.assertEqual(presented["pseudocode"]["projection_schema_version"],2)
+            self.assertEqual(presented["pseudocode"]["projection_schema_version"],3)
             self.assertTrue(presented["pseudocode"]["projection_id"])
             self.assertEqual([x["text"] for x in presented["pseudocode"]["source_order"] if x["kind"]=="COMMENT"],[" note"])
 

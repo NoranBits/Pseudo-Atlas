@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "python",
-  "dictionary_version": 1,
+  "dictionary_version": 2,
   "grammar_mapping": {
     "Module": "MODULE",
     "FunctionDef": "FUNCTION",
@@ -33,7 +33,10 @@
     "Constant": "LITERAL",
     "Name": "REFERENCE",
     "Compare": "COMPARE",
-    "BinOp": "BINARY"
+    "BinOp": "BINARY",
+    "Pass": "PYTHON_PASS",
+    "Nonlocal": "PYTHON_NONLOCAL",
+    "Global": "PYTHON_GLOBAL"
   },
   "contextual_rules": [],
   "field_bindings": {
@@ -72,12 +75,53 @@
     ],
     "finally": [
       "finalbody"
+    ],
+    "names": [
+      "names"
     ]
   },
-  "language_specific_operations": {},
+  "language_specific_operations": {
+    "PYTHON_PASS": {
+      "category": "control_flow",
+      "description": "A syntactic no-op.",
+      "display_pattern": "PASS",
+      "linguistic_template": {
+        "text": "Perform no operation.",
+        "slots": []
+      }
+    },
+    "PYTHON_NONLOCAL": {
+      "category": "data",
+      "description": "Resolve named bindings in an enclosing function scope.",
+      "display_pattern": "NONLOCAL <names>",
+      "linguistic_template": {
+        "text": "Use the nearest enclosing non-global bindings for {names}.",
+        "slots": [
+          "names"
+        ]
+      }
+    },
+    "PYTHON_GLOBAL": {
+      "category": "data",
+      "description": "Use the module-level bindings of named variables.",
+      "display_pattern": "GLOBAL <names>",
+      "linguistic_template": {
+        "text": "Use module-level bindings for {names}.",
+        "slots": [
+          "names"
+        ]
+      }
+    }
+  },
   "provenance": {
     "status": "existing_structural_fixture_verified",
     "language_semantics": "not_yet_blind_validated",
-    "references": []
+    "references": [
+      "https://docs.python.org/3.12/reference/simple_stmts.html#the-pass-statement",
+      "https://docs.python.org/3.12/reference/simple_stmts.html#the-nonlocal-statement",
+      "https://docs.python.org/3.12/reference/simple_stmts.html#the-global-statement",
+      "https://docs.python.org/3.12/reference/compound_stmts.html#function-definitions",
+      "https://docs.python.org/3.12/reference/compound_stmts.html#class-definitions"
+    ]
   }
 }

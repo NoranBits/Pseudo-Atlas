@@ -27,7 +27,8 @@ def extract_comments(record, source):
         match = MARKER.match(body)
         found.append({"kind":"COMMENT", "comment_id":digest([record["version_id"],"comment",span]),
                       "source_span":span, "text":body, "raw":raw, "delimiter":delimiter,
-                      "marker":match.group(1) if match else None, "provenance":"SOURCE_COMMENT"})
+                      "marker":match.group(1) if match else None, "provenance":"SOURCE_COMMENT",
+                      "reference_status":"UNRESOLVED" if match and match.group(1) == "REF" else None})
     if record["language"] == "python":
         try:
             for tok in tokenize.generate_tokens(io.StringIO(source).readline):
@@ -46,7 +47,7 @@ def extract_comments(record, source):
                 walk(child["node"])
         walk(record["structure"])
     found.sort(key=lambda c:(c["source_span"][0],c["source_span"][1]))
-    return found,"EXTRACTED"
+    return found,"PARTIAL" if any(c["delimiter"] == "UNKNOWN" for c in found) else "EXTRACTED"
 
 def source_without_comments(source, comments):
     """Mask comment bytes, preserving UTF-8 byte columns and newlines.
@@ -85,9 +86,7 @@ def ordered_layout(instructions, spans, comments):
                 a,b,c,d=span
                 start,end=(a,b),(c,d)
                 serial=ordinal;ordinal+=1
-                # Begin outer nodes first, close inner nodes first. End of a
-                # preceding instruction sorts before a new adjacent token.
-                # Zero-length source locations are not valid blocks to close.
+                # Close preceding nodes before opening adjacent ones.
                 events.append((start,1,depth,serial,{"kind":"BEGIN","node_id":nid,
                     "source_span":span,"depth":depth,"parent_node_id":parent,"branch":branch}))
                 if end>start:
