@@ -22,7 +22,7 @@ flowchart TD
 
 ## Implementation and measurement gates
 
-1. Validate the existing adapters and deterministic linguistic projection against [fidelity examples](VALIDATION.md#design-to-implementation-fidelity-checks), source preservation, errors and reproducible identity. Reuse and regression-test the separate [source-comment projection](CONTRACT.md#planned-source-comment-and-intent-projection) without changing canonical operation meanings.
+1. Validate the existing adapters and deterministic linguistic projection against [fidelity examples](VALIDATION.md#design-to-implementation-fidelity-checks), source preservation, errors and reproducible identity. Reuse and regression-test the separate [source-comment projection](CONTRACT.md#source-comment-and-intent-projection) without changing canonical operation meanings.
 2. Select one additional language required by an authorized real project. Verify parser and grammar licenses and pins, map syntax constructs to shared IR while preserving native fields and source spans, compare with known fixtures.
 3. Add cross-file symbol/dependency resolution, hierarchy and coverage. Distinguish proven static edges from uncertain dynamic dispatch. Rebuild affected records only on revision/hash changes.
 4. Produce versioned export packets for Raven. Pseudo Atlas owns source interpretation; Raven Memory Engine owns canonical storage, scoped retrieval and context budget. A standalone cache is only a derivation or isolated workspace.

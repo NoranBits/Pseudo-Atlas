@@ -54,7 +54,7 @@ The following supplemental deterministic probes exposed limits in the above base
 | Real comment and an identical comment marker inside a string | Python AST omits ordinary comment; C++/TS/TSX native trees retain actual comment nodes; all linguistic views omit ordinary comment text | Extract true comment with original span and provenance; ignore decoy, preserve unmarked notes; separate comment from behavior, mark unsupported forms and unresolved references. |
 | Strict blind handoff | Ordinary linguistic inspection strings may include native source fragments | Build an allowlisted semantic projection; do not give raw code, source map, original tests or comment hints to the reconstruction context. Incomplete cases must be blocked before a paid blind call. |
 
-Use the [integration contract](CONTRACT.md#planned-source-comment-and-intent-projection) and [host validation workflow](LANGUAGE-ONBOARDING-AND-BLIND-VALIDATION.md) to implement these checks when authorized. Model-based blind reconstruction, canonical persistence/retrieval, full cross-file resolution and real host runtime are not verified. Do not silently drop information to optimize token count.
+Use the [integration contract](CONTRACT.md#source-comment-and-intent-projection) and [host validation workflow](LANGUAGE-ONBOARDING-AND-BLIND-VALIDATION.md) to implement these checks when authorized. Model-based blind reconstruction, canonical persistence/retrieval, full cross-file resolution and real host runtime are not verified. Do not silently drop information to optimize token count.
 
 
 ## Isolated comment-layout and self-inspection update

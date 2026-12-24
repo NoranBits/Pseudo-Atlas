@@ -12,7 +12,7 @@ No unsupervised execution of input source, external calls, paid API, package ins
 The provider-neutral `onboarding.run_cycle` controller accepts host-supplied learning and independent validation callbacks; it bounds retries, checks evidence fields, detects repeated candidate fingerprints and defers failed issues while continuing others. It does not itself run LLMs, toolchains or publish changes. The CLI inventories work items without executing input source.
 
 
-## Planned source-comment and intent projection
+## Source-comment and intent projection
 
 Keep the native syntax and operation dictionary authoritative for structural behavior. The isolated linguistic converter now emits an ordered, source-comment-aware projection in its versioned export; do not turn comments into executable operations. Python orchestration reuses the existing parser: tokenize ordinary Python comments (the AST alone is insufficient), or extract native Tree-sitter comment nodes for registered languages. Never match source strings as comments. Keep original comment text, optional marker, immutable source revision/hash and UTF-8 byte span, file/symbol identity where unambiguous, and explicit resolution status for references. A comment without a proven target remains file-scoped or unresolved. Docstrings retain their language semantics and are not ordinary comments.
 
