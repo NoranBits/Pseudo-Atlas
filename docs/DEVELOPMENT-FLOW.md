@@ -14,7 +14,9 @@ flowchart TD
  I --> J[Validate against source and fixtures]
  J -->|Failure| K[Record failure and correct affected adapter]
  K --> C
- J -->|Pass| L[Export versioned canonical packet to Raven Memory Engine]
+ J -->|Pass| N[Blind reconstruction gate for language validation]
+ N -->|Fail| K
+ N -->|Accepted for tested scope| L[Export versioned canonical packet to Raven Memory Engine]
  L --> M[Measure coverage, elapsed time, size, evidence]
 ```
 
@@ -27,3 +29,5 @@ flowchart TD
 5. Log begin/end with UTC timestamp and monotonic duration, revision, converter version, files/nodes parsed, unsupported/errors, output bytes, and evidence. Test speed and memory based on actual environment, no invented benchmarks. Compare same fixtures before/after; never sacrifice correctness for compression or speed. No LLM tokens for deterministic parsing; separately record actual provider usage if optional semantic explanation is used.
 
 Python, C++ and TypeScript/TSX structural converters and the shared categorized operation dictionary are implemented and verified on local fixtures (22 tests). Cross-file resolution, incremental rollups and memory integration remain unimplemented. See [Raven universal contract](https://github.com/NoranBits/Raven-AI-Company/blob/main/Architecture/Implementation-Runbook.md).
+
+For language onboarding and held-out fidelity testing, use the [blind reconstruction workflow](LANGUAGE-ONBOARDING-AND-BLIND-VALIDATION.md). This gate is specified, not yet benchmarked.

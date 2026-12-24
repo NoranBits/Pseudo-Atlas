@@ -11,6 +11,7 @@ A local, language-independent source-code interpretation module for [Raven AI Co
 - [START.md](START.md) — platform-neutral AI entrypoint, implementation and measurement workflow.
 - [Measured validation](docs/VALIDATION.md) — tested fixture and limitations.
 - [Integration contract](docs/CONTRACT.md) — canonical IR, source locations, coverage and Raven handoff.
+- [Language onboarding and blind reconstruction](docs/LANGUAGE-ONBOARDING-AND-BLIND-VALIDATION.md) — AI-neutral fidelity validation workflow (not yet benchmarked).
 - [Development flow](docs/DEVELOPMENT-FLOW.md) — planned language adapters, validation gates and self-tests.
 
 ## Working base language adapters
