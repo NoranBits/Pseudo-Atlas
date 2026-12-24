@@ -82,17 +82,40 @@ def run_probes():
                     raise RuntimeError("Unexpected source mutation")
             status, details = classify(records)
             results.append({"id": name, "language": language, "status": status, "details": details})
-    return {"schema_version": 1, "fingerprint": data_id, "python": f"{sys.version_info.major}.{sys.version_info.minor}",
-            "languages": list(REGISTRY["adapters"]), "results": results, "blind_reconstruction": "NOT_RUN"}
+    report = {"schema_version": 2, "fingerprint": data_id, "python": f"{sys.version_info.major}.{sys.version_info.minor}",
+              "languages": list(REGISTRY["adapters"]), "results": results, "blind_reconstruction": "NOT_RUN"}
+    report["metrics"] = metrics(report)
+    return report
+
+
+def rate(counts):
+    total = sum(counts.values())
+    return round(100 * counts["DISTINCT_RENDERED"] / total, 1) if total else None
+
+
+def metrics(report):
+    def one(rows):
+        counts = Counter(r["status"] for r in rows)
+        return {"probe_count": sum(counts.values()), "distinct_rendered_count": counts["DISTINCT_RENDERED"],
+                "distinct_rate_percent": rate(counts)}
+    return {"basis": "DISTINCT_RENDERED / all paired probes", "target_completion_percent": None,
+            "target_completion_status": "TARGET_CORPUS_AND_ACCEPTANCE_NOT_FINALIZED",
+            "by_language": {lang: one(r for r in report["results"] if r["language"] == lang) for lang in report["languages"]},
+            "overall": one(report["results"])}
 
 
 def summary(report):
-    rows = ["| Language | Paired probes | Distinct | Partial | Information loss | Unavailable |",
-            "|---|---:|---:|---:|---:|---:|"]
+    rows = ["| Language | Paired probes | Distinct | Partial | Information loss | Unavailable | Distinct rate |",
+            "|---|---:|---:|---:|---:|---:|---:|"]
+    def row(label, records):
+        counts = Counter(r["status"] for r in records)
+        percent = rate(counts)
+        values = [label, sum(counts.values()), *(counts[s] for s in STATUSES),
+                  f"{percent:.1f}%" if percent is not None else "Not measured"]
+        return "| " + " | ".join(map(str, values)) + " |"
     for lang in report["languages"]:
-        counts = Counter(r["status"] for r in report["results"] if r["language"] == lang)
-        values = [lang, sum(counts.values()), *(counts[s] for s in STATUSES)]
-        rows.append("| " + " | ".join(map(str, values)) + " |")
+        rows.append(row(lang, (r for r in report["results"] if r["language"] == lang)))
+    rows.append(row("**All probes**", report["results"]))
     return "\n".join(rows)
 
 
@@ -101,6 +124,8 @@ def detail(report):
              "This is a finite paired-source structural experiment, not full language coverage, runtime equivalence or blind reconstruction.", "",
              f"Python {report['python']} · evidence fingerprint `{report['fingerprint']}` · blind reconstruction: NOT_RUN", "", summary(report), "",
              "Distinct means two rendered instruction trees differ after identity and source-location metadata are removed. Partial means an explicit projection gap. Information loss means different inputs rendered identically without a partial flag. Unavailable means a parser, input or projection error. A registered language with no probes is untested.", "",
+             "## Progress definition", "", "Distinct rate = distinct rendered pairs divided by all probes in the fixed fixture catalog. Partial, information-loss and unavailable cases count as incomplete; untested languages have no measured rate. Overall is weighted by probe count, not the mean of language percentages. 100% in this column means all current pairs are distinguished, not complete language semantics.", "",
+             "Overall product completion: **not measured**. A 100% product target requires an explicit finite versioned language-and-construct corpus, documented native distinctions, all required positive/negative checks and independent blind behavior validation. Expand the corpus as new requirements arise; record the denominator and compare only identical corpus revisions.", "",
              "## Known gaps", "", "| Language | Probe | Status |", "|---|---|---|"]
     for row in report["results"]:
         if row["status"] != "DISTINCT_RENDERED":

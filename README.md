@@ -35,12 +35,13 @@ Use a real immutable source commit for reproducible record identity. Output goes
 ## Current scope
 
 <!-- BEGIN GENERATED SUPPORT MATRIX -->
-| Language | Paired probes | Distinct | Partial | Information loss | Unavailable |
-|---|---:|---:|---:|---:|---:|
-| python | 16 | 9 | 3 | 4 | 0 |
-| cpp | 10 | 4 | 4 | 2 | 0 |
-| typescript | 13 | 7 | 0 | 6 | 0 |
-| tsx | 4 | 2 | 0 | 2 | 0 |
+| Language | Paired probes | Distinct | Partial | Information loss | Unavailable | Distinct rate |
+|---|---:|---:|---:|---:|---:|---:|
+| python | 16 | 9 | 3 | 4 | 0 | 56.2% |
+| cpp | 10 | 4 | 4 | 2 | 0 | 40.0% |
+| typescript | 13 | 7 | 0 | 6 | 0 | 53.8% |
+| tsx | 4 | 2 | 0 | 2 | 0 | 50.0% |
+| **All probes** | 43 | 22 | 7 | 14 | 0 | 51.2% |
 <!-- END GENERATED SUPPORT MATRIX -->
 
 See [support and known gaps](docs/SUPPORT.md) for the generated evidence and limitations. These are finite structural probes, not complete language coverage.
