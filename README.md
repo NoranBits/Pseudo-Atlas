@@ -35,6 +35,8 @@ Use a real immutable source commit for reproducible record identity. Output goes
 ## Current scope
 
 <!-- BEGIN GENERATED SUPPORT MATRIX -->
+![Three-stage progression](docs/Support-Progress.svg)
+
 | Language | Paired probes | Distinct | Partial | Information loss | Unavailable | Distinct rate |
 |---|---:|---:|---:|---:|---:|---:|
 | python | 16 | 9 | 3 | 4 | 0 | 56.2% |

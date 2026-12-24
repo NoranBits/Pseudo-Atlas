@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-labelledby="t d"><title id="t">Paired probe progression</title><desc id="d">Three cumulative evidence gates. Percentages count completed pairs, not full language support or model accuracy.</desc><rect width="1000" height="540" rx="12" fill="#101a2d"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="24" y="33" font-size="23" font-weight="750" fill="#f2f6ff">PAIRED PROBE PROGRESSION</text>
+<text x="152" y="61" font-size="15" font-weight="700" fill="#c4d5ef">01 Structural distinction</text>
+<text x="430" y="61" font-size="15" font-weight="700" fill="#c4d5ef">02 Blind reconstruction</text>
+<text x="708" y="61" font-size="15" font-weight="700" fill="#c4d5ef">03 Verified behavior</text>
+<text x="24" y="83" font-size="13" font-weight="400" fill="#a8bcd5">Completion of current fixture pairs; 0% NOT RUN is not measured accuracy.</text>
+<text x="24" y="126" font-size="17" font-weight="700" fill="#f2f6ff">python</text>
+<rect x="152" y="103" width="250" height="20" rx="6" fill="#2a3a50"/>
+<rect x="152" y="103" width="140.50" height="20" rx="6" fill="#78d9c6"/>
+<text x="152" y="142" font-size="15" font-weight="700" fill="#f2f6ff">56.2% · 9/16</text>
+<text x="152" y="159" font-size="11" font-weight="400" fill="#a8bcd5">MEASURED</text>
+<rect x="430" y="103" width="250" height="20" rx="6" fill="#2a3a50"/>
+<text x="430" y="142" font-size="15" font-weight="700" fill="#f2f6ff">0.0% · 0/16</text>
+<text x="430" y="159" font-size="11" font-weight="400" fill="#a8bcd5">NOT RUN</text>
+<rect x="708" y="103" width="250" height="20" rx="6" fill="#2a3a50"/>
+<text x="708" y="142" font-size="15" font-weight="700" fill="#f2f6ff">0.0% · 0/16</text>
+<text x="708" y="159" font-size="11" font-weight="400" fill="#a8bcd5">NOT RUN</text>
+<text x="24" y="212" font-size="17" font-weight="700" fill="#f2f6ff">cpp</text>
+<rect x="152" y="189" width="250" height="20" rx="6" fill="#2a3a50"/>
+<rect x="152" y="189" width="100.00" height="20" rx="6" fill="#78d9c6"/>
+<text x="152" y="228" font-size="15" font-weight="700" fill="#f2f6ff">40.0% · 4/10</text>
+<text x="152" y="245" font-size="11" font-weight="400" fill="#a8bcd5">MEASURED</text>
+<rect x="430" y="189" width="250" height="20" rx="6" fill="#2a3a50"/>
+<text x="430" y="228" font-size="15" font-weight="700" fill="#f2f6ff">0.0% · 0/10</text>
+<text x="430" y="245" font-size="11" font-weight="400" fill="#a8bcd5">NOT RUN</text>
+<rect x="708" y="189" width="250" height="20" rx="6" fill="#2a3a50"/>
+<text x="708" y="228" font-size="15" font-weight="700" fill="#f2f6ff">0.0% · 0/10</text>
+<text x="708" y="245" font-size="11" font-weight="400" fill="#a8bcd5">NOT RUN</text>
+<text x="24" y="298" font-size="17" font-weight="700" fill="#f2f6ff">typescript</text>
+<rect x="152" y="275" width="250" height="20" rx="6" fill="#2a3a50"/>
+<rect x="152" y="275" width="134.50" height="20" rx="6" fill="#78d9c6"/>
+<text x="152" y="314" font-size="15" font-weight="700" fill="#f2f6ff">53.8% · 7/13</text>
+<text x="152" y="331" font-size="11" font-weight="400" fill="#a8bcd5">MEASURED</text>
+<rect x="430" y="275" width="250" height="20" rx="6" fill="#2a3a50"/>
+<text x="430" y="314" font-size="15" font-weight="700" fill="#f2f6ff">0.0% · 0/13</text>
+<text x="430" y="331" font-size="11" font-weight="400" fill="#a8bcd5">NOT RUN</text>
+<rect x="708" y="275" width="250" height="20" rx="6" fill="#2a3a50"/>
+<text x="708" y="314" font-size="15" font-weight="700" fill="#f2f6ff">0.0% · 0/13</text>
+<text x="708" y="331" font-size="11" font-weight="400" fill="#a8bcd5">NOT RUN</text>
+<text x="24" y="384" font-size="17" font-weight="700" fill="#f2f6ff">tsx</text>
+<rect x="152" y="361" width="250" height="20" rx="6" fill="#2a3a50"/>
+<rect x="152" y="361" width="125.00" height="20" rx="6" fill="#78d9c6"/>
+<text x="152" y="400" font-size="15" font-weight="700" fill="#f2f6ff">50.0% · 2/4</text>
+<text x="152" y="417" font-size="11" font-weight="400" fill="#a8bcd5">MEASURED</text>
+<rect x="430" y="361" width="250" height="20" rx="6" fill="#2a3a50"/>
+<text x="430" y="400" font-size="15" font-weight="700" fill="#f2f6ff">0.0% · 0/4</text>
+<text x="430" y="417" font-size="11" font-weight="400" fill="#a8bcd5">NOT RUN</text>
+<rect x="708" y="361" width="250" height="20" rx="6" fill="#2a3a50"/>
+<text x="708" y="400" font-size="15" font-weight="700" fill="#f2f6ff">0.0% · 0/4</text>
+<text x="708" y="417" font-size="11" font-weight="400" fill="#a8bcd5">NOT RUN</text>
+<text x="24" y="470" font-size="17" font-weight="700" fill="#f2f6ff">All probes</text>
+<rect x="152" y="447" width="250" height="20" rx="6" fill="#2a3a50"/>
+<rect x="152" y="447" width="128.00" height="20" rx="6" fill="#78d9c6"/>
+<text x="152" y="486" font-size="15" font-weight="700" fill="#f2f6ff">51.2% · 22/43</text>
+<text x="152" y="503" font-size="11" font-weight="400" fill="#a8bcd5">MEASURED</text>
+<rect x="430" y="447" width="250" height="20" rx="6" fill="#2a3a50"/>
+<text x="430" y="486" font-size="15" font-weight="700" fill="#f2f6ff">0.0% · 0/43</text>
+<text x="430" y="503" font-size="11" font-weight="400" fill="#a8bcd5">NOT RUN</text>
+<rect x="708" y="447" width="250" height="20" rx="6" fill="#2a3a50"/>
+<text x="708" y="486" font-size="15" font-weight="700" fill="#f2f6ff">0.0% · 0/43</text>
+<text x="708" y="503" font-size="11" font-weight="400" fill="#a8bcd5">NOT RUN</text>
+</g></svg>
