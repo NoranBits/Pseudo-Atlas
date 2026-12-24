@@ -56,7 +56,7 @@ class ParserRegistryTests(unittest.TestCase):
         self.assertEqual(build_converters(cfg)[".fixture"][0], "fixture")
         outputs = render(self.root)
         self.assertIn("tree-sitter-fixture==1.2.3", outputs["requirements-parsers.txt"])
-        self.assertIn("Synthetic notice fixture", outputs["THIRD_PARTY_NOTICES.txt"])
+        self.assertIn("Synthetic notice fixture", outputs["THIRD_PARTY_NOTICES"])
 
     def test_modified_notice_fails(self):
         self.extend()

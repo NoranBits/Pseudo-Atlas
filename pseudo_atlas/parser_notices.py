@@ -16,7 +16,7 @@ def render(root=ROOT):
         requirements += f"{name}=={p['version']}\n"
         notices += f"\n{name} {p['version']} ({p['license']})\n{p['upstream']}\n{p['notice']}\n"
         notices += "\n" + (root / p["notice"]).read_text(encoding="utf-8").rstrip("\n") + "\n"
-    return {"requirements-parsers.txt": requirements, "THIRD_PARTY_NOTICES.txt": notices}
+    return {"requirements-parsers.txt": requirements, "THIRD_PARTY_NOTICES": notices}
 
 
 def main():

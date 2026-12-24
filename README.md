@@ -46,10 +46,10 @@ Python, C++ and TypeScript/TSX structural adapters passed 28 local tests; common
 
 The shared dictionary contains English concepts; `pseudo_atlas/languages/` stores individual language grammar/context/field mappings and language-specific concepts. Start an inventory with `python -m pseudo_atlas.onboarding <source> --project <id> --revision <rev>`. The host can call `onboarding.run_cycle` with its authorized learning and independent validation functions; bounded round-robin retry control is tested with simulated callbacks, not a live model. No automatic AI dispatch or blind benchmark is implemented by the CLI itself.
 
-Next: expand version-matched parser rules and resolve symbols/graph evidence, incremental refresh, generated views and verified import adapter. See [operation dictionary](pseudo_atlas/operation_dictionary.json), [language adapters](docs/LANGUAGE-ADAPTERS.md) and [third-party notices](THIRD_PARTY_NOTICES.txt). No automatic converter installation, paid model or remote call. Raven's selected design backend is SurrealDB; Pseudo Atlas does not require its own second canonical database.
+Next: expand version-matched parser rules and resolve symbols/graph evidence, incremental refresh, generated views and verified import adapter. See [operation dictionary](pseudo_atlas/operation_dictionary.json), [language adapters](docs/LANGUAGE-ADAPTERS.md) and [third-party notices](THIRD_PARTY_NOTICES). No automatic converter installation, paid model or remote call. Raven's selected design backend is SurrealDB; Pseudo Atlas does not require its own second canonical database.
 
 [Parent architecture](https://github.com/NoranBits/Raven-AI-Company) · [Converter design](https://github.com/NoranBits/Raven-AI-Company/blob/main/Knowledge-Builder/Deterministic-Linguistic-Converter.md)
 
 ## License
 
-[Business Source License 1.1](LICENSE) · Change Date: 2030-12-24 · Change License: Apache-2.0. [Third-party notices](THIRD_PARTY_NOTICES.txt).
+[Business Source License 1.1](LICENSE) · Change Date: 2030-12-24 · Change License: Apache-2.0. [Third-party notices](THIRD_PARTY_NOTICES).
