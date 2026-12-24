@@ -52,4 +52,4 @@ Next: expand version-matched parser rules and resolve symbols/graph evidence, in
 
 ## License
 
-[Business Source License 1.1](LICENSE) · Change Date: 2030-12-24 · Change License: Apache-2.0. [Third-party notices](THIRD_PARTY_NOTICES).
+[Business Source License 1.1](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES).

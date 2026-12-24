@@ -19,6 +19,21 @@ def validate_license(text, entry):
         raise ValueError("Change date does not match the actual source license")
     if not re.search(r"^Change License:\s*Apache License, Version 2\.0\s*$",text,re.M):
         raise ValueError("Change license does not match")
+def first_party_copyright(text):
+    # Read only the copyright attached to Licensed Work, never the copyright
+    # of the BUSL license text itself. Refuse to manufacture attribution.
+    match = re.search(r"^Licensed Work:[^\r\n]*\r?\n[ \t]+(Copyright \(c\) [^\r\n]+)\r?$", text, re.M)
+    if not match:
+        raise ValueError("Missing original Licensed Work copyright")
+    return match.group(1).strip()
+
+def change_license_text(source_license, apache):
+    if "Apache License" not in apache or "Version 2.0" not in apache:
+        raise ValueError("Missing canonical Apache 2.0 template")
+    # Keep the canonical Apache license text intact. The preceding copyright
+    # is the licensor's own attribution, not an additional license term.
+    return first_party_copyright(source_license) + "\n\n" + apache
+
 def eligible(entry,today):
     return today >= validate_entry(entry)
 class Api:
@@ -44,6 +59,7 @@ def materialize(api,entry,today,apache):
     source=entry["source_commit"]
     source_license=api.file("LICENSE",source)
     validate_license(source_license,entry)
+    target_license=change_license_text(source_license,apache)
     repo=api.call("")
     # Scheduled GitHub runner is for public repositories only. Do not expose private history.
     if repo.get("private") is not False:return "PRIVATE_DEFERRED"
@@ -56,16 +72,17 @@ def materialize(api,entry,today,apache):
     if existing is not None:
         branch_sha=existing["object"]["sha"]
         current=api.call("/git/commits/"+branch_sha)
-        if api.file("LICENSE",branch_sha)==apache and [p["sha"] for p in current["parents"]]==[source]:
+        current_license=api.file("LICENSE",branch_sha)
+        current_notice=api.file("NOTICE",branch_sha,missing=True) or ""
+        # Recognize an earlier legitimate transition without rewriting it.
+        legacy=(current_license==apache and first_party_copyright(source_license) in current_notice)
+        if (current_license==target_license or legacy) and [p["sha"] for p in current["parents"]]==[source]:
             return "ALREADY_DONE"
         raise ValueError("Existing branch differs; never overwrite")
-    if "Apache License" not in apache or "Version 2.0" not in apache:
-        raise ValueError("Missing canonical Apache 2.0 template")
-    old_notice=api.file("NOTICE",source,missing=True) or "Copyright (c) 2026 NoranBits.\n"
-    notice=old_notice.strip()+"\n\nThis exact edition has transitioned to Apache-2.0 under the original Change Date. The root LICENSE on this branch is the Change License for eligible first-party material; separate dependencies retain their original terms.\nSource commit: "+source+"\n"
-    # Preserve the source tree and all gitlinks. Never touch the default branch or old tags.
+    # Preserve the source tree, including any historical/upstream NOTICE
+    # already present. Do not generate any new first-party NOTICE.
     parent=api.call("/git/commits/"+source)
-    entries=[{"path":"LICENSE","mode":"100644","type":"blob","content":apache},{"path":"NOTICE","mode":"100644","type":"blob","content":notice}]
+    entries=[{"path":"LICENSE","mode":"100644","type":"blob","content":target_license}]
     readme=api.file("README.md",source,missing=True)
     if readme:
         # Update only the first-party direct license link; never replace dependency licenses.
@@ -76,7 +93,7 @@ def materialize(api,entry,today,apache):
     commit=api.call("/git/commits","POST",{"message":"Materialize Apache-2.0 changeover for "+entry["edition"],"tree":tree["sha"],"parents":[source]})
     api.call("/git/refs","POST",{"ref":"refs/heads/"+branch,"sha":commit["sha"]})
     observed=api.call("/git/ref/heads/"+branch)["object"]["sha"]
-    if observed!=commit["sha"] or api.file("LICENSE",observed)!=apache:
+    if observed!=commit["sha"] or api.file("LICENSE",observed)!=target_license:
         raise ValueError("Readback mismatch")
     return "CREATED "+branch
 def main():
