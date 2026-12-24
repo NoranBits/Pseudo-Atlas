@@ -6,19 +6,9 @@ import hashlib
 import json
 import sys
 
-SCHEMA_VERSION = 1
-OPS = {
-    "FunctionDef": "FUNCTION", "AsyncFunctionDef": "ASYNC_FUNCTION",
-    "ClassDef": "CLASS", "If": "IF", "For": "FOR", "AsyncFor": "ASYNC_FOR",
-    "While": "WHILE", "Return": "RETURN", "Call": "CALL",
-    "Try": "TRY", "TryStar": "TRY_GROUP", "ExceptHandler": "EXCEPTION_HANDLER",
-    "Assign": "ASSIGN", "AnnAssign": "TYPED_ASSIGN", "AugAssign": "UPDATE",
-    "Raise": "RAISE", "Break": "BREAK", "Continue": "CONTINUE",
-    "With": "WITH", "AsyncWith": "ASYNC_WITH", "Await": "AWAIT",
-    "Yield": "YIELD", "YieldFrom": "YIELD_FROM", "Match": "MATCH",
-    "Import": "IMPORT", "ImportFrom": "IMPORT_FROM", "Constant": "LITERAL",
-    "Name": "REFERENCE", "Compare": "COMPARE", "BinOp": "BINARY",
-}
+SCHEMA_VERSION = 2
+from .operations import PYTHON_OPS as OPS, MAPPING_VERSION, operation_index, mapping_fingerprint
+
 
 
 def digest(data):
@@ -32,7 +22,7 @@ def convert_python(source: str, path: str, project: str, revision: str,
         raise ValueError("project and revision are required")
     tree = ast.parse(source, filename=path, type_comments=True)
     source_hash = hashlib.sha256(raw if raw is not None else source.encode()).hexdigest()
-    parser = f"python-ast-{sys.version_info.major}.{sys.version_info.minor}"
+    parser = f"python-ast-{sys.version_info.major}.{sys.version_info.minor}:map-{MAPPING_VERSION}:{mapping_fingerprint('python')}"
     logical = digest([project, path, "FILE"])
     version = digest([logical, revision, source_hash, parser, SCHEMA_VERSION])
     source_map = {}
@@ -65,10 +55,14 @@ def convert_python(source: str, path: str, project: str, revision: str,
         return value
 
     structure = encode(tree, [])
+    # Python Module nodes lack AST positions; represent the whole decoded source.
+    lines = source.split("\n")
+    source_map[structure["node_id"]] = [1, 0, len(lines), len(lines[-1].encode("utf-8"))]
     return {"schema_version": SCHEMA_VERSION, "path": path, "project": project,
             "revision": revision, "source_sha256": source_hash,
             "parser": parser, "language": "python", "status": "PARSED",
             "logical_id": logical, "version_id": version,
             "structure": structure, "source_map": source_map,
+            "mapping_version": MAPPING_VERSION, "operation_index": operation_index(structure, python=True),
             "coverage": {"ast_nodes": sum(counts.values()), "by_syntax": counts},
             "semantic_status": "STRUCTURAL_ONLY"}

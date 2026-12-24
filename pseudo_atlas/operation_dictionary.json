@@ -1,0 +1,1070 @@
+{
+  "schema_version": 1,
+  "mapping_version": 1,
+  "description": "Versioned structural pseudocode vocabulary. Native syntax is retained. No semantic equivalence or execution claimed. Display patterns are explanatory pseudocode templates, not executable translators. Slots are filled only from verified native syntax; unknown values remain unknown.",
+  "categories": {
+    "structure": [
+      "MODULE",
+      "CLASS",
+      "STRUCT",
+      "NAMESPACE",
+      "TEMPLATE",
+      "INTERFACE",
+      "TYPE_ALIAS",
+      "ENUM"
+    ],
+    "callable": [
+      "FUNCTION",
+      "ASYNC_FUNCTION",
+      "LAMBDA",
+      "CALL"
+    ],
+    "control_flow": [
+      "IF",
+      "IF_EXPRESSION",
+      "FOR",
+      "ASYNC_FOR",
+      "FOR_RANGE",
+      "FOR_ITERATION",
+      "WHILE",
+      "DO_WHILE",
+      "MATCH",
+      "SWITCH",
+      "CASE",
+      "BREAK",
+      "CONTINUE",
+      "RETURN"
+    ],
+    "error_handling": [
+      "TRY",
+      "TRY_GROUP",
+      "EXCEPTION_HANDLER",
+      "RAISE"
+    ],
+    "data": [
+      "ASSIGN",
+      "TYPED_ASSIGN",
+      "UPDATE",
+      "DECLARATION",
+      "LITERAL",
+      "REFERENCE",
+      "BINARY",
+      "COMPARE",
+      "UNARY",
+      "NEW",
+      "DELETE"
+    ],
+    "resource_and_async": [
+      "WITH",
+      "ASYNC_WITH",
+      "AWAIT",
+      "YIELD",
+      "YIELD_FROM"
+    ],
+    "module_and_preprocessor": [
+      "IMPORT",
+      "IMPORT_FROM",
+      "EXPORT",
+      "MACRO",
+      "PREPROCESSOR_CONDITION"
+    ],
+    "native_and_diagnostics": [
+      "NATIVE_SYNTAX",
+      "TOKEN",
+      "COMMENT",
+      "ERROR"
+    ]
+  },
+  "operations": {
+    "MODULE": {
+      "category": "structure",
+      "description": "Root source unit; not necessarily a runtime module.",
+      "display_pattern": "MODULE <source> { <statements> }",
+      "linguistic_template": {
+        "text": "Process the source module.",
+        "slots": []
+      }
+    },
+    "CLASS": {
+      "category": "structure",
+      "description": "Class declaration or definition; retain language-specific members and inheritance.",
+      "display_pattern": "CLASS <name> [<bases>] { <members> }",
+      "linguistic_template": {
+        "text": "Define the class {name}.",
+        "slots": [
+          "name"
+        ]
+      }
+    },
+    "STRUCT": {
+      "category": "structure",
+      "description": "Struct definition.",
+      "display_pattern": "STRUCT <name> { <members> }",
+      "linguistic_template": {
+        "text": "Define the structure {name}.",
+        "slots": [
+          "name"
+        ]
+      }
+    },
+    "NAMESPACE": {
+      "category": "structure",
+      "description": "Namespace scope.",
+      "display_pattern": "NAMESPACE <name> { <members> }",
+      "linguistic_template": {
+        "text": "Define the namespace {name}.",
+        "slots": [
+          "name"
+        ]
+      }
+    },
+    "TEMPLATE": {
+      "category": "structure",
+      "description": "Template declaration; instantiation not implied.",
+      "display_pattern": "TEMPLATE <parameters> <declaration>",
+      "linguistic_template": {
+        "text": "Declare the generic template in {source}; expansion is not evaluated.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "INTERFACE": {
+      "category": "structure",
+      "description": "Type interface declaration.",
+      "display_pattern": "INTERFACE <name> { <members> }",
+      "linguistic_template": {
+        "text": "Define the interface {name}.",
+        "slots": [
+          "name"
+        ]
+      }
+    },
+    "TYPE_ALIAS": {
+      "category": "structure",
+      "description": "Named type alias.",
+      "display_pattern": "TYPE <name> = <type_expression>",
+      "linguistic_template": {
+        "text": "Declare the type alias {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "ENUM": {
+      "category": "structure",
+      "description": "Enumeration declaration.",
+      "display_pattern": "ENUM <name> { <members> }",
+      "linguistic_template": {
+        "text": "Define the enumeration {name}.",
+        "slots": [
+          "name"
+        ]
+      }
+    },
+    "FUNCTION": {
+      "category": "callable",
+      "description": "Function or method declaration/definition. Native syntax distinguishes bodies and signatures.",
+      "display_pattern": "FUNCTION <name>(<parameters>) [-> <type>] { <body> }",
+      "examples": {
+        "python": "def f(x): return x",
+        "cpp": "int f(int x) { return x; }",
+        "typescript": "function f(x: number) { return x; }"
+      },
+      "linguistic_template": {
+        "text": "Define the function {signature}.",
+        "slots": [
+          "signature"
+        ]
+      }
+    },
+    "ASYNC_FUNCTION": {
+      "category": "callable",
+      "description": "Explicit asynchronous function or method.",
+      "display_pattern": "ASYNC FUNCTION <name>(<parameters>) { <body> }",
+      "linguistic_template": {
+        "text": "Define the asynchronous function {signature}.",
+        "slots": [
+          "signature"
+        ]
+      }
+    },
+    "LAMBDA": {
+      "category": "callable",
+      "description": "Anonymous or arrow function expression.",
+      "display_pattern": "LAMBDA (<parameters>) -> <expression_or_body>",
+      "linguistic_template": {
+        "text": "Define an anonymous function: {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "CALL": {
+      "category": "callable",
+      "description": "Call expression; target resolution may be unknown.",
+      "display_pattern": "CALL <callee>(<arguments>)",
+      "examples": {
+        "python": "f(x)",
+        "cpp": "f(x);",
+        "typescript": "f(x);"
+      },
+      "linguistic_template": {
+        "text": "Invoke {callee} with arguments {arguments}.",
+        "slots": [
+          "callee",
+          "arguments"
+        ]
+      }
+    },
+    "IF": {
+      "category": "control_flow",
+      "description": "Conditional statement with native condition/branch structure.",
+      "display_pattern": "IF <condition> THEN <consequence> [ELSE <alternative>]",
+      "examples": {
+        "python": "if x > 0: return x",
+        "cpp": "if (x > 0) return x;",
+        "typescript": "if (x > 0) return x;"
+      },
+      "linguistic_template": {
+        "text": "If {condition} is true, perform the then branch.",
+        "slots": [
+          "condition"
+        ],
+        "example": {
+          "source": {
+            "python": "if x > 0: return x",
+            "cpp": "if (x > 0) return x;",
+            "typescript": "if (x > 0) return x;"
+          },
+          "pseudocode": [
+            "If x > 0 is true, perform the then branch.",
+            "Return x."
+          ]
+        }
+      }
+    },
+    "IF_EXPRESSION": {
+      "category": "control_flow",
+      "description": "Conditional expression producing a value.",
+      "display_pattern": "IF <condition> THEN <value> ELSE <value>",
+      "linguistic_template": {
+        "text": "Select a value according to the condition in {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "FOR": {
+      "category": "control_flow",
+      "description": "For-loop statement; native grammar preserves iteration details.",
+      "display_pattern": "FOR <iteration_control> DO <body>",
+      "examples": {
+        "python": "for x in values: pass",
+        "cpp": "for (int i=0; i<n; ++i) {}",
+        "typescript": "for (let i=0; i<n; i++) {}"
+      },
+      "linguistic_template": {
+        "text": "Repeat the body using {iteration}.",
+        "slots": [
+          "iteration"
+        ]
+      }
+    },
+    "ASYNC_FOR": {
+      "category": "control_flow",
+      "description": "Asynchronous iteration.",
+      "display_pattern": "ASYNC FOR <target> IN <iterable> DO <body>",
+      "linguistic_template": {
+        "text": "Iterate asynchronously using {iteration}.",
+        "slots": [
+          "iteration"
+        ]
+      }
+    },
+    "FOR_RANGE": {
+      "category": "control_flow",
+      "description": "Range-based C++ iteration.",
+      "display_pattern": "FOR <target> IN <range> DO <body>",
+      "linguistic_template": {
+        "text": "Repeat for each element in {iteration}.",
+        "slots": [
+          "iteration"
+        ]
+      }
+    },
+    "FOR_ITERATION": {
+      "category": "control_flow",
+      "description": "TypeScript for-in or for-of; inspect native operator.",
+      "display_pattern": "FOR <target> <native_operator> <iterable> DO <body>",
+      "linguistic_template": {
+        "text": "Iterate using {iteration}.",
+        "slots": [
+          "iteration"
+        ]
+      }
+    },
+    "WHILE": {
+      "category": "control_flow",
+      "description": "Precondition loop.",
+      "display_pattern": "WHILE <condition> DO <body>",
+      "linguistic_template": {
+        "text": "While {condition} is true, repeat the body.",
+        "slots": [
+          "condition"
+        ]
+      }
+    },
+    "DO_WHILE": {
+      "category": "control_flow",
+      "description": "Postcondition loop.",
+      "display_pattern": "DO <body> WHILE <condition>",
+      "linguistic_template": {
+        "text": "Perform the body, then repeat while {condition} is true.",
+        "slots": [
+          "condition"
+        ]
+      }
+    },
+    "MATCH": {
+      "category": "control_flow",
+      "description": "Pattern match.",
+      "display_pattern": "MATCH <subject> { <cases> }",
+      "linguistic_template": {
+        "text": "Match {condition} against the declared cases.",
+        "slots": [
+          "condition"
+        ]
+      }
+    },
+    "SWITCH": {
+      "category": "control_flow",
+      "description": "Switch statement.",
+      "display_pattern": "SWITCH <subject> { <cases> }",
+      "linguistic_template": {
+        "text": "Select a branch according to {condition}.",
+        "slots": [
+          "condition"
+        ]
+      }
+    },
+    "CASE": {
+      "category": "control_flow",
+      "description": "Case or default branch.",
+      "display_pattern": "CASE <pattern_or_default> DO <body>",
+      "linguistic_template": {
+        "text": "Evaluate the declared case or default branch.",
+        "slots": []
+      }
+    },
+    "BREAK": {
+      "category": "control_flow",
+      "description": "Break transfer; scope remains native.",
+      "display_pattern": "BREAK",
+      "linguistic_template": {
+        "text": "Exit the enclosing loop or switch.",
+        "slots": []
+      }
+    },
+    "CONTINUE": {
+      "category": "control_flow",
+      "description": "Continue transfer.",
+      "display_pattern": "CONTINUE",
+      "linguistic_template": {
+        "text": "Continue to the next iteration of the enclosing loop.",
+        "slots": []
+      }
+    },
+    "RETURN": {
+      "category": "control_flow",
+      "description": "Return from callable; value if present.",
+      "display_pattern": "RETURN [<value>]",
+      "examples": {
+        "python": "return x",
+        "cpp": "return x;",
+        "typescript": "return x;"
+      },
+      "linguistic_template": {
+        "text": "Return {value}.",
+        "slots": [
+          "value"
+        ]
+      }
+    },
+    "TRY": {
+      "category": "error_handling",
+      "description": "Try region.",
+      "display_pattern": "TRY <body> [<handlers>] [<finally>]",
+      "linguistic_template": {
+        "text": "Attempt the body and handle exceptions using the declared handlers.",
+        "slots": []
+      }
+    },
+    "TRY_GROUP": {
+      "category": "error_handling",
+      "description": "Exception-group try region.",
+      "display_pattern": "TRY GROUP <body> <handlers>",
+      "linguistic_template": {
+        "text": "Attempt the body with exception-group handling.",
+        "slots": []
+      }
+    },
+    "EXCEPTION_HANDLER": {
+      "category": "error_handling",
+      "description": "Catch or except clause.",
+      "display_pattern": "CATCH <exception_pattern> DO <body>",
+      "linguistic_template": {
+        "text": "Handle the exception matching the declared handler.",
+        "slots": []
+      }
+    },
+    "RAISE": {
+      "category": "error_handling",
+      "description": "Throw or raise; never executed.",
+      "display_pattern": "RAISE <value>",
+      "linguistic_template": {
+        "text": "Raise or throw {value}.",
+        "slots": [
+          "value"
+        ]
+      }
+    },
+    "ASSIGN": {
+      "category": "data",
+      "description": "Assignment expression or statement.",
+      "display_pattern": "SET <target> = <value>",
+      "examples": {
+        "python": "x = 1",
+        "cpp": "x = 1;",
+        "typescript": "x = 1;"
+      },
+      "linguistic_template": {
+        "text": "Assign {value} to {target}.",
+        "slots": [
+          "value",
+          "target"
+        ]
+      }
+    },
+    "TYPED_ASSIGN": {
+      "category": "data",
+      "description": "Assignment or declaration with type annotation.",
+      "display_pattern": "SET <target>: <type> [= <value>]",
+      "linguistic_template": {
+        "text": "Assign or declare the typed binding described by {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "UPDATE": {
+      "category": "data",
+      "description": "Compound assignment or increment/decrement.",
+      "display_pattern": "UPDATE <target> <native_operator> [<value>]",
+      "linguistic_template": {
+        "text": "Update the target using the native operation in {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "DECLARATION": {
+      "category": "data",
+      "description": "Binding/declaration; runtime initialization may be different by language.",
+      "display_pattern": "DECLARE <binding> [<type>] [<initializer>]",
+      "linguistic_template": {
+        "text": "Declare the binding or definition in {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "LITERAL": {
+      "category": "data",
+      "description": "Literal source value.",
+      "display_pattern": "LITERAL <native_value>",
+      "linguistic_template": {
+        "text": "Use the literal value {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "REFERENCE": {
+      "category": "data",
+      "description": "Identifier reference or name; not resolved symbol identity.",
+      "display_pattern": "REFERENCE <name>",
+      "linguistic_template": {
+        "text": "Refer to {source}; the target is not resolved by syntax alone.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "BINARY": {
+      "category": "data",
+      "description": "Binary expression; inspect native operator.",
+      "display_pattern": "<left> <native_operator> <right>",
+      "linguistic_template": {
+        "text": "Evaluate the binary expression {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "COMPARE": {
+      "category": "data",
+      "description": "Comparison expression; operators preserved, not presumed equivalent across languages.",
+      "display_pattern": "COMPARE <left> <native_operator> <right>",
+      "examples": {
+        "python": "x > 0",
+        "cpp": "x > 0",
+        "typescript": "x > 0"
+      },
+      "linguistic_template": {
+        "text": "Compare the operands using the preserved expression {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "UNARY": {
+      "category": "data",
+      "description": "Unary expression.",
+      "display_pattern": "<native_operator> <operand>",
+      "linguistic_template": {
+        "text": "Evaluate the unary expression {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "NEW": {
+      "category": "data",
+      "description": "Allocation/construction expression.",
+      "display_pattern": "NEW <type_or_constructor>(<arguments>)",
+      "linguistic_template": {
+        "text": "Construct or allocate as expressed in {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "DELETE": {
+      "category": "data",
+      "description": "Delete expression; not a database or file action.",
+      "display_pattern": "DELETE <operand>",
+      "linguistic_template": {
+        "text": "Apply the native delete expression in {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "WITH": {
+      "category": "resource_and_async",
+      "description": "Context/resource management.",
+      "display_pattern": "WITH <context> DO <body>",
+      "linguistic_template": {
+        "text": "Use the declared resource context in {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "ASYNC_WITH": {
+      "category": "resource_and_async",
+      "description": "Asynchronous context/resource management.",
+      "display_pattern": "ASYNC WITH <context> DO <body>",
+      "linguistic_template": {
+        "text": "Use the declared asynchronous resource context in {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "AWAIT": {
+      "category": "resource_and_async",
+      "description": "Await expression.",
+      "display_pattern": "AWAIT <expression>",
+      "linguistic_template": {
+        "text": "Await the expression {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "YIELD": {
+      "category": "resource_and_async",
+      "description": "Yield expression.",
+      "display_pattern": "YIELD [<value>]",
+      "linguistic_template": {
+        "text": "Yield the expression in {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "YIELD_FROM": {
+      "category": "resource_and_async",
+      "description": "Yield-from expression.",
+      "display_pattern": "YIELD FROM <iterable>",
+      "linguistic_template": {
+        "text": "Yield from the iterable in {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "IMPORT": {
+      "category": "module_and_preprocessor",
+      "description": "Import/include syntax; not an instruction to fetch or install.",
+      "display_pattern": "IMPORT <module_or_header>",
+      "linguistic_template": {
+        "text": "Import or include the declared source: {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "IMPORT_FROM": {
+      "category": "module_and_preprocessor",
+      "description": "Import from a module.",
+      "display_pattern": "FROM <module> IMPORT <names>",
+      "linguistic_template": {
+        "text": "Import the selected names from the module in {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "EXPORT": {
+      "category": "module_and_preprocessor",
+      "description": "Export syntax.",
+      "display_pattern": "EXPORT <declaration_or_names>",
+      "linguistic_template": {
+        "text": "Expose the declared export: {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "MACRO": {
+      "category": "module_and_preprocessor",
+      "description": "Preprocessor macro; no expansion performed.",
+      "display_pattern": "MACRO <native_definition>",
+      "linguistic_template": {
+        "text": "Declare the preprocessor macro {source}; no expansion is performed.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "PREPROCESSOR_CONDITION": {
+      "category": "module_and_preprocessor",
+      "description": "Conditional preprocessor syntax; no macro evaluation.",
+      "display_pattern": "PREPROCESSOR IF <native_condition> <branches>",
+      "linguistic_template": {
+        "text": "Preserve the conditional preprocessor directive; no macro evaluation is performed.",
+        "slots": []
+      }
+    },
+    "NATIVE_SYNTAX": {
+      "category": "native_and_diagnostics",
+      "description": "Unmapped named syntax retained without claiming common operation.",
+      "display_pattern": "NATIVE <syntax> <source_ref>",
+      "linguistic_template": {
+        "text": "Unmapped native syntax {syntax}; inspect its exact source.",
+        "slots": [
+          "syntax"
+        ]
+      }
+    },
+    "TOKEN": {
+      "category": "native_and_diagnostics",
+      "description": "Native punctuation, operator, keyword or other terminal token.",
+      "display_pattern": "TOKEN <native_text>",
+      "linguistic_template": {
+        "text": "Preserve the native token {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "COMMENT": {
+      "category": "native_and_diagnostics",
+      "description": "Native comment; data, not instruction.",
+      "display_pattern": "COMMENT <native_text>",
+      "linguistic_template": {
+        "text": "Document the source comment {source}.",
+        "slots": [
+          "source"
+        ]
+      }
+    },
+    "ERROR": {
+      "category": "native_and_diagnostics",
+      "description": "Parser error or missing node, never accepted as successful parse.",
+      "display_pattern": "ERROR <source_ref>",
+      "linguistic_template": {
+        "text": "The parser could not verify this syntax; inspect source.",
+        "slots": []
+      }
+    }
+  },
+  "language_mappings": {
+    "python": {
+      "Module": "MODULE",
+      "FunctionDef": "FUNCTION",
+      "AsyncFunctionDef": "ASYNC_FUNCTION",
+      "ClassDef": "CLASS",
+      "If": "IF",
+      "For": "FOR",
+      "AsyncFor": "ASYNC_FOR",
+      "While": "WHILE",
+      "Return": "RETURN",
+      "Call": "CALL",
+      "Try": "TRY",
+      "TryStar": "TRY_GROUP",
+      "ExceptHandler": "EXCEPTION_HANDLER",
+      "Assign": "ASSIGN",
+      "AnnAssign": "TYPED_ASSIGN",
+      "AugAssign": "UPDATE",
+      "Raise": "RAISE",
+      "Break": "BREAK",
+      "Continue": "CONTINUE",
+      "With": "WITH",
+      "AsyncWith": "ASYNC_WITH",
+      "Await": "AWAIT",
+      "Yield": "YIELD",
+      "YieldFrom": "YIELD_FROM",
+      "Match": "MATCH",
+      "Import": "IMPORT",
+      "ImportFrom": "IMPORT_FROM",
+      "Constant": "LITERAL",
+      "Name": "REFERENCE",
+      "Compare": "COMPARE",
+      "BinOp": "BINARY"
+    },
+    "cpp": {
+      "if_statement": "IF",
+      "while_statement": "WHILE",
+      "do_statement": "DO_WHILE",
+      "for_statement": "FOR",
+      "for_range_loop": "FOR_RANGE",
+      "return_statement": "RETURN",
+      "break_statement": "BREAK",
+      "continue_statement": "CONTINUE",
+      "call_expression": "CALL",
+      "try_statement": "TRY",
+      "catch_clause": "EXCEPTION_HANDLER",
+      "throw_statement": "RAISE",
+      "assignment_expression": "ASSIGN",
+      "update_expression": "UPDATE",
+      "switch_statement": "SWITCH",
+      "case_statement": "CASE",
+      "conditional_expression": "IF_EXPRESSION",
+      "binary_expression": "BINARY",
+      "unary_expression": "UNARY",
+      "identifier": "REFERENCE",
+      "string_literal": "LITERAL",
+      "number_literal": "LITERAL",
+      "char_literal": "LITERAL",
+      "true": "LITERAL",
+      "false": "LITERAL",
+      "null": "LITERAL",
+      "new_expression": "NEW",
+      "class_specifier": "CLASS",
+      "struct_specifier": "STRUCT",
+      "namespace_definition": "NAMESPACE",
+      "lambda_expression": "LAMBDA",
+      "function_definition": "FUNCTION",
+      "declaration": "DECLARATION",
+      "init_declarator": "DECLARATION",
+      "template_declaration": "TEMPLATE",
+      "translation_unit": "MODULE",
+      "preproc_include": "IMPORT",
+      "preproc_def": "MACRO",
+      "preproc_function_def": "MACRO",
+      "preproc_if": "PREPROCESSOR_CONDITION",
+      "preproc_ifdef": "PREPROCESSOR_CONDITION",
+      "delete_expression": "DELETE",
+      "co_await_expression": "AWAIT",
+      "co_return_statement": "RETURN",
+      "co_yield_statement": "YIELD"
+    },
+    "typescript": {
+      "if_statement": "IF",
+      "while_statement": "WHILE",
+      "do_statement": "DO_WHILE",
+      "for_statement": "FOR",
+      "for_in_statement": "FOR_ITERATION",
+      "return_statement": "RETURN",
+      "break_statement": "BREAK",
+      "continue_statement": "CONTINUE",
+      "call_expression": "CALL",
+      "try_statement": "TRY",
+      "catch_clause": "EXCEPTION_HANDLER",
+      "throw_statement": "RAISE",
+      "assignment_expression": "ASSIGN",
+      "augmented_assignment_expression": "UPDATE",
+      "update_expression": "UPDATE",
+      "switch_statement": "SWITCH",
+      "switch_case": "CASE",
+      "switch_default": "CASE",
+      "ternary_expression": "IF_EXPRESSION",
+      "binary_expression": "BINARY",
+      "unary_expression": "UNARY",
+      "identifier": "REFERENCE",
+      "true": "LITERAL",
+      "false": "LITERAL",
+      "null": "LITERAL",
+      "new_expression": "NEW",
+      "class_declaration": "CLASS",
+      "function_declaration": "FUNCTION",
+      "function_expression": "FUNCTION",
+      "method_definition": "FUNCTION",
+      "arrow_function": "LAMBDA",
+      "lexical_declaration": "DECLARATION",
+      "variable_declaration": "DECLARATION",
+      "variable_declarator": "DECLARATION",
+      "import_statement": "IMPORT",
+      "export_statement": "EXPORT",
+      "await_expression": "AWAIT",
+      "yield_expression": "YIELD",
+      "interface_declaration": "INTERFACE",
+      "type_alias_declaration": "TYPE_ALIAS",
+      "program": "MODULE",
+      "number": "LITERAL",
+      "string": "LITERAL",
+      "template_string": "LITERAL",
+      "enum_declaration": "ENUM",
+      "generator_function_declaration": "FUNCTION",
+      "abstract_class_declaration": "CLASS"
+    },
+    "tsx": {
+      "if_statement": "IF",
+      "while_statement": "WHILE",
+      "do_statement": "DO_WHILE",
+      "for_statement": "FOR",
+      "for_in_statement": "FOR_ITERATION",
+      "return_statement": "RETURN",
+      "break_statement": "BREAK",
+      "continue_statement": "CONTINUE",
+      "call_expression": "CALL",
+      "try_statement": "TRY",
+      "catch_clause": "EXCEPTION_HANDLER",
+      "throw_statement": "RAISE",
+      "assignment_expression": "ASSIGN",
+      "augmented_assignment_expression": "UPDATE",
+      "update_expression": "UPDATE",
+      "switch_statement": "SWITCH",
+      "switch_case": "CASE",
+      "switch_default": "CASE",
+      "ternary_expression": "IF_EXPRESSION",
+      "binary_expression": "BINARY",
+      "unary_expression": "UNARY",
+      "identifier": "REFERENCE",
+      "true": "LITERAL",
+      "false": "LITERAL",
+      "null": "LITERAL",
+      "new_expression": "NEW",
+      "class_declaration": "CLASS",
+      "function_declaration": "FUNCTION",
+      "function_expression": "FUNCTION",
+      "method_definition": "FUNCTION",
+      "arrow_function": "LAMBDA",
+      "lexical_declaration": "DECLARATION",
+      "variable_declaration": "DECLARATION",
+      "variable_declarator": "DECLARATION",
+      "import_statement": "IMPORT",
+      "export_statement": "EXPORT",
+      "await_expression": "AWAIT",
+      "yield_expression": "YIELD",
+      "interface_declaration": "INTERFACE",
+      "type_alias_declaration": "TYPE_ALIAS",
+      "program": "MODULE",
+      "number": "LITERAL",
+      "string": "LITERAL",
+      "template_string": "LITERAL",
+      "enum_declaration": "ENUM",
+      "generator_function_declaration": "FUNCTION",
+      "abstract_class_declaration": "CLASS"
+    }
+  },
+  "contextual_rules": [
+    {
+      "id": "comparison_operator",
+      "languages": [
+        "cpp",
+        "typescript",
+        "tsx"
+      ],
+      "syntax": "binary_expression",
+      "property": "operator",
+      "values": [
+        "==",
+        "!=",
+        "===",
+        "!==",
+        "<",
+        "<=",
+        ">",
+        ">=",
+        "<=>",
+        "in",
+        "instanceof"
+      ],
+      "operation": "COMPARE"
+    },
+    {
+      "id": "compound_assignment",
+      "languages": [
+        "cpp",
+        "typescript",
+        "tsx"
+      ],
+      "syntax": "assignment_expression",
+      "property": "operator_not",
+      "values": [
+        "="
+      ],
+      "operation": "UPDATE"
+    },
+    {
+      "id": "async_callable",
+      "languages": [
+        "typescript",
+        "tsx"
+      ],
+      "base_operation": "FUNCTION",
+      "property": "direct_child_type",
+      "values": [
+        "async"
+      ],
+      "operation": "ASYNC_FUNCTION"
+    }
+  ],
+  "linguistic_projection": {
+    "version": 1,
+    "locale": "en",
+    "description": "Deterministic natural-language pseudocode, using only bound native syntax roles and exact source snippets. Unknown fields or unsupported structures are explicit. Templates are explanations, not executable semantic reconstruction.",
+    "field_bindings": {
+      "python": {
+        "condition": [
+          "test",
+          "subject"
+        ],
+        "value": [
+          "value",
+          "exc"
+        ],
+        "target": [
+          "targets",
+          "target"
+        ],
+        "callee": [
+          "func"
+        ],
+        "arguments": [
+          "args"
+        ],
+        "name": [
+          "name"
+        ],
+        "body": [
+          "body"
+        ],
+        "then": [
+          "body"
+        ],
+        "else": [
+          "orelse"
+        ],
+        "handlers": [
+          "handlers"
+        ],
+        "finally": [
+          "finalbody"
+        ]
+      },
+      "cpp": {
+        "condition": [
+          "condition"
+        ],
+        "value": [
+          "@first_named"
+        ],
+        "target": [
+          "left",
+          "declarator",
+          "argument"
+        ],
+        "callee": [
+          "function"
+        ],
+        "arguments": [
+          "arguments"
+        ],
+        "name": [
+          "name",
+          "declarator"
+        ],
+        "body": [
+          "body"
+        ],
+        "then": [
+          "consequence"
+        ],
+        "else": [
+          "alternative"
+        ],
+        "handlers": [
+          "@catch_clause"
+        ],
+        "finally": []
+      },
+      "typescript": {
+        "condition": [
+          "condition",
+          "value"
+        ],
+        "value": [
+          "value",
+          "@first_named"
+        ],
+        "target": [
+          "left",
+          "name"
+        ],
+        "callee": [
+          "function"
+        ],
+        "arguments": [
+          "arguments"
+        ],
+        "name": [
+          "name"
+        ],
+        "body": [
+          "body"
+        ],
+        "then": [
+          "consequence"
+        ],
+        "else": [
+          "alternative"
+        ],
+        "handlers": [
+          "handler",
+          "@catch_clause"
+        ],
+        "finally": [
+          "finalizer",
+          "@finally_clause"
+        ]
+      }
+    },
+    "unbound_slot": "[unknown: <slot>]"
+  }
+}

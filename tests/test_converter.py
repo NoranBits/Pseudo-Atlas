@@ -43,8 +43,8 @@ class ConverterTests(unittest.TestCase):
     def test_unsupported_and_invalid(self):
         with TemporaryDirectory() as d:
             root = Path(d)
-            p = root / "file.cpp"
-            p.write_text("int x;")
+            p = root / "file.rs"
+            p.write_text("let x = 1;")
             self.assertEqual(convert_file(root, p, "p", "v")["status"], "UNSUPPORTED")
             p = root / "broken.py"
             p.write_text("def ???")

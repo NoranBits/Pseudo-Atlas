@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from .registry import convert_file
+from .python_converter import SCHEMA_VERSION
 
 EXCLUDED = {".git", ".venv", "venv", "__pycache__", "node_modules",
             "build", "dist", "output", "Intermediate", "Saved", "Binaries"}
@@ -27,6 +28,9 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("--project", required=True)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--cpp-headers", action="store_true", help="Explicitly treat ambiguous .h headers as C++")
+    parser.add_argument("--view", choices=("full", "operations", "pseudocode"), default="full",
+                        help="Full native structure, compact operation index, or English pseudocode")
     args = parser.parse_args()
     if args.source.is_symlink():
         parser.error("symlink input is not supported")
@@ -35,10 +39,23 @@ def main():
         parser.error("source does not exist")
     root = source if source.is_dir() else source.parent
     files = candidates(root) if source.is_dir() else [source]
-    records = [convert_file(root, p, args.project, args.revision) for p in files]
-    print(json.dumps({"schema_version": 1, "records": records}, ensure_ascii=True,
+    records = [convert_file(root, p, args.project, args.revision, cpp_headers=args.cpp_headers, linguistic=args.view == "pseudocode") for p in files]
+    if args.view == "operations":
+        def compact(record):
+            r = {k: v for k, v in record.items() if k not in {"structure", "source_map", "coverage"}}
+            spans = record.get("source_map", {})
+            r["source_map"] = {o["node_id"]: spans[o["node_id"]]
+                               for o in r.get("operation_index", []) if o["node_id"] in spans}
+            return r
+        records = [compact(r) for r in records]
+    if args.view == "pseudocode":
+        records = [{k:v for k,v in r.items() if k in
+                    {"schema_version","path","language","project","revision","source_sha256",
+                     "parser","status","logical_id","version_id","pseudocode","parse_diagnostics","error","detail","dependency"}}
+                   for r in records]
+    print(json.dumps({"schema_version": SCHEMA_VERSION, "records": records}, ensure_ascii=True,
                      allow_nan=False, separators=(",", ":")))
-    return 1 if any(r["status"] in {"PARSE_ERROR", "READ_ERROR"}
+    return 1 if any(r["status"] in {"PARSE_ERROR", "READ_ERROR", "MISSING_DEPENDENCY", "LIMIT_ERROR"}
                     for r in records) else 0
 
 
