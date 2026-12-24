@@ -32,3 +32,7 @@ python -m pseudo_atlas.dictionary --op IF
 ## Linguistic projection validation
 
 Five additional natural-language projection tests passed after the structural benchmark (22 total): exact same conditional sentence and branch/return descriptions for Python, C++ and TypeScript; original signatures including Python defaults/keyword-only parameters; stable full/pseudocode version identity; unknown and invalid syntax flagged; all categorized operations expose linguistic templates. This is a template-driven structural description, not a proven semantic reconstruction or whole-project RAG benchmark.
+
+## Onboarding controller update
+
+28 local tests passed: original 22 plus dictionary separation/isolation, Rust inventory without source execution, round-robin retry with simulated validation, incomplete evidence/repeated candidate deferral, global attempt bounds. CLI inventory on the three base fixtures parsed all three and identified fidelity validation work. No live blind AI reconstruction or compiler comparison executed. The controller requires host callbacks.

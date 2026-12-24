@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "language": "tsx",
+  "dictionary_version": 1,
+  "grammar_mapping": {
+    "if_statement": "IF",
+    "while_statement": "WHILE",
+    "do_statement": "DO_WHILE",
+    "for_statement": "FOR",
+    "for_in_statement": "FOR_ITERATION",
+    "return_statement": "RETURN",
+    "break_statement": "BREAK",
+    "continue_statement": "CONTINUE",
+    "call_expression": "CALL",
+    "try_statement": "TRY",
+    "catch_clause": "EXCEPTION_HANDLER",
+    "throw_statement": "RAISE",
+    "assignment_expression": "ASSIGN",
+    "augmented_assignment_expression": "UPDATE",
+    "update_expression": "UPDATE",
+    "switch_statement": "SWITCH",
+    "switch_case": "CASE",
+    "switch_default": "CASE",
+    "ternary_expression": "IF_EXPRESSION",
+    "binary_expression": "BINARY",
+    "unary_expression": "UNARY",
+    "identifier": "REFERENCE",
+    "true": "LITERAL",
+    "false": "LITERAL",
+    "null": "LITERAL",
+    "new_expression": "NEW",
+    "class_declaration": "CLASS",
+    "function_declaration": "FUNCTION",
+    "function_expression": "FUNCTION",
+    "method_definition": "FUNCTION",
+    "arrow_function": "LAMBDA",
+    "lexical_declaration": "DECLARATION",
+    "variable_declaration": "DECLARATION",
+    "variable_declarator": "DECLARATION",
+    "import_statement": "IMPORT",
+    "export_statement": "EXPORT",
+    "await_expression": "AWAIT",
+    "yield_expression": "YIELD",
+    "interface_declaration": "INTERFACE",
+    "type_alias_declaration": "TYPE_ALIAS",
+    "program": "MODULE",
+    "number": "LITERAL",
+    "string": "LITERAL",
+    "template_string": "LITERAL",
+    "enum_declaration": "ENUM",
+    "generator_function_declaration": "FUNCTION",
+    "abstract_class_declaration": "CLASS"
+  },
+  "contextual_rules": [
+    {
+      "id": "comparison_operator",
+      "languages": [
+        "tsx"
+      ],
+      "syntax": "binary_expression",
+      "property": "operator",
+      "values": [
+        "==",
+        "!=",
+        "===",
+        "!==",
+        "<",
+        "<=",
+        ">",
+        ">=",
+        "<=>",
+        "in",
+        "instanceof"
+      ],
+      "operation": "COMPARE"
+    },
+    {
+      "id": "compound_assignment",
+      "languages": [
+        "tsx"
+      ],
+      "syntax": "assignment_expression",
+      "property": "operator_not",
+      "values": [
+        "="
+      ],
+      "operation": "UPDATE"
+    },
+    {
+      "id": "async_callable",
+      "languages": [
+        "tsx"
+      ],
+      "base_operation": "FUNCTION",
+      "property": "direct_child_type",
+      "values": [
+        "async"
+      ],
+      "operation": "ASYNC_FUNCTION"
+    }
+  ],
+  "field_bindings": {
+    "condition": [
+      "condition",
+      "value"
+    ],
+    "value": [
+      "value",
+      "@first_named"
+    ],
+    "target": [
+      "left",
+      "name"
+    ],
+    "callee": [
+      "function"
+    ],
+    "arguments": [
+      "arguments"
+    ],
+    "name": [
+      "name"
+    ],
+    "body": [
+      "body"
+    ],
+    "then": [
+      "consequence"
+    ],
+    "else": [
+      "alternative"
+    ],
+    "handlers": [
+      "handler",
+      "@catch_clause"
+    ],
+    "finally": [
+      "finalizer",
+      "@finally_clause"
+    ]
+  },
+  "language_specific_operations": {},
+  "provenance": {
+    "status": "existing_structural_fixture_verified",
+    "language_semantics": "not_yet_blind_validated",
+    "references": []
+  }
+}

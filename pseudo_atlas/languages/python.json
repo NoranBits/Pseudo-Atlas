@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "dictionary_version": 1,
+  "grammar_mapping": {
+    "Module": "MODULE",
+    "FunctionDef": "FUNCTION",
+    "AsyncFunctionDef": "ASYNC_FUNCTION",
+    "ClassDef": "CLASS",
+    "If": "IF",
+    "For": "FOR",
+    "AsyncFor": "ASYNC_FOR",
+    "While": "WHILE",
+    "Return": "RETURN",
+    "Call": "CALL",
+    "Try": "TRY",
+    "TryStar": "TRY_GROUP",
+    "ExceptHandler": "EXCEPTION_HANDLER",
+    "Assign": "ASSIGN",
+    "AnnAssign": "TYPED_ASSIGN",
+    "AugAssign": "UPDATE",
+    "Raise": "RAISE",
+    "Break": "BREAK",
+    "Continue": "CONTINUE",
+    "With": "WITH",
+    "AsyncWith": "ASYNC_WITH",
+    "Await": "AWAIT",
+    "Yield": "YIELD",
+    "YieldFrom": "YIELD_FROM",
+    "Match": "MATCH",
+    "Import": "IMPORT",
+    "ImportFrom": "IMPORT_FROM",
+    "Constant": "LITERAL",
+    "Name": "REFERENCE",
+    "Compare": "COMPARE",
+    "BinOp": "BINARY"
+  },
+  "contextual_rules": [],
+  "field_bindings": {
+    "condition": [
+      "test",
+      "subject"
+    ],
+    "value": [
+      "value",
+      "exc"
+    ],
+    "target": [
+      "targets",
+      "target"
+    ],
+    "callee": [
+      "func"
+    ],
+    "arguments": [
+      "args"
+    ],
+    "name": [
+      "name"
+    ],
+    "body": [
+      "body"
+    ],
+    "then": [
+      "body"
+    ],
+    "else": [
+      "orelse"
+    ],
+    "handlers": [
+      "handlers"
+    ],
+    "finally": [
+      "finalbody"
+    ]
+  },
+  "language_specific_operations": {},
+  "provenance": {
+    "status": "existing_structural_fixture_verified",
+    "language_semantics": "not_yet_blind_validated",
+    "references": []
+  }
+}

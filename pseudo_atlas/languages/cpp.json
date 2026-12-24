@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "language": "cpp",
+  "dictionary_version": 1,
+  "grammar_mapping": {
+    "if_statement": "IF",
+    "while_statement": "WHILE",
+    "do_statement": "DO_WHILE",
+    "for_statement": "FOR",
+    "for_range_loop": "FOR_RANGE",
+    "return_statement": "RETURN",
+    "break_statement": "BREAK",
+    "continue_statement": "CONTINUE",
+    "call_expression": "CALL",
+    "try_statement": "TRY",
+    "catch_clause": "EXCEPTION_HANDLER",
+    "throw_statement": "RAISE",
+    "assignment_expression": "ASSIGN",
+    "update_expression": "UPDATE",
+    "switch_statement": "SWITCH",
+    "case_statement": "CASE",
+    "conditional_expression": "IF_EXPRESSION",
+    "binary_expression": "BINARY",
+    "unary_expression": "UNARY",
+    "identifier": "REFERENCE",
+    "string_literal": "LITERAL",
+    "number_literal": "LITERAL",
+    "char_literal": "LITERAL",
+    "true": "LITERAL",
+    "false": "LITERAL",
+    "null": "LITERAL",
+    "new_expression": "NEW",
+    "class_specifier": "CLASS",
+    "struct_specifier": "STRUCT",
+    "namespace_definition": "NAMESPACE",
+    "lambda_expression": "LAMBDA",
+    "function_definition": "FUNCTION",
+    "declaration": "DECLARATION",
+    "init_declarator": "DECLARATION",
+    "template_declaration": "TEMPLATE",
+    "translation_unit": "MODULE",
+    "preproc_include": "IMPORT",
+    "preproc_def": "MACRO",
+    "preproc_function_def": "MACRO",
+    "preproc_if": "PREPROCESSOR_CONDITION",
+    "preproc_ifdef": "PREPROCESSOR_CONDITION",
+    "delete_expression": "DELETE",
+    "co_await_expression": "AWAIT",
+    "co_return_statement": "RETURN",
+    "co_yield_statement": "YIELD"
+  },
+  "contextual_rules": [
+    {
+      "id": "comparison_operator",
+      "languages": [
+        "cpp"
+      ],
+      "syntax": "binary_expression",
+      "property": "operator",
+      "values": [
+        "==",
+        "!=",
+        "===",
+        "!==",
+        "<",
+        "<=",
+        ">",
+        ">=",
+        "<=>",
+        "in",
+        "instanceof"
+      ],
+      "operation": "COMPARE"
+    },
+    {
+      "id": "compound_assignment",
+      "languages": [
+        "cpp"
+      ],
+      "syntax": "assignment_expression",
+      "property": "operator_not",
+      "values": [
+        "="
+      ],
+      "operation": "UPDATE"
+    }
+  ],
+  "field_bindings": {
+    "condition": [
+      "condition"
+    ],
+    "value": [
+      "@first_named"
+    ],
+    "target": [
+      "left",
+      "declarator",
+      "argument"
+    ],
+    "callee": [
+      "function"
+    ],
+    "arguments": [
+      "arguments"
+    ],
+    "name": [
+      "name",
+      "declarator"
+    ],
+    "body": [
+      "body"
+    ],
+    "then": [
+      "consequence"
+    ],
+    "else": [
+      "alternative"
+    ],
+    "handlers": [
+      "@catch_clause"
+    ],
+    "finally": []
+  },
+  "language_specific_operations": {},
+  "provenance": {
+    "status": "existing_structural_fixture_verified",
+    "language_semantics": "not_yet_blind_validated",
+    "references": []
+  }
+}

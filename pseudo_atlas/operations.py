@@ -3,7 +3,40 @@ import hashlib
 import json
 from pathlib import Path
 
-CATALOG = json.loads(Path(__file__).with_name("operation_dictionary.json").read_text(encoding="utf-8"))
+def load_catalog(directory=None):
+    """Compose one shared vocabulary with isolated, versioned language dictionaries."""
+    directory = Path(directory) if directory else Path(__file__).parent
+    common = json.loads((directory / "operation_dictionary.json").read_text(encoding="utf-8"))
+    language_data = {}
+    shared_ids = set(common["operations"])
+    for language, relative in common["language_registry"].items():
+        path = directory / relative
+        if not path.resolve().is_relative_to(directory.resolve()):
+            raise ValueError("Language dictionary path escapes registry")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data["language"] != language or data["schema_version"] != 1:
+            raise ValueError("Language dictionary identity mismatch")
+        specific = data["language_specific_operations"]
+        for name, definition in specific.items():
+            if not name.startswith(language.upper() + "_") or name in common["operations"]:
+                raise ValueError(f"Language-specific operation must have unique language prefix: {name}")
+            if definition["category"] not in common["categories"]:
+                raise ValueError("Unknown category")
+            common["operations"][name] = definition
+            common["categories"][definition["category"]].append(name)
+        for operation in data["grammar_mapping"].values():
+            if operation not in shared_ids and operation not in specific:
+                raise ValueError(f"Unknown shared operation: {operation}")
+        language_data[language] = data
+    common["language_mappings"] = {k: v["grammar_mapping"] for k, v in language_data.items()}
+    common["contextual_rules"] = [r for d in language_data.values() for r in d["contextual_rules"]]
+    common["linguistic_projection"]["field_bindings"] = {k: v["field_bindings"] for k, v in language_data.items()}
+    common["shared_operation_ids"] = sorted(shared_ids)
+    common["language_dictionaries"] = language_data
+    return common
+
+
+CATALOG = load_catalog()
 MAPPING_VERSION = CATALOG["mapping_version"]
 MAPPINGS = CATALOG["language_mappings"]
 PYTHON_OPS = dict(MAPPINGS["python"])
@@ -12,8 +45,11 @@ TS_OPS = MAPPINGS["typescript"]
 
 
 def mapping_fingerprint(language):
-    relevant = [r for r in CATALOG["contextual_rules"] if language in r["languages"]]
-    payload = [MAPPING_VERSION, MAPPINGS[language], relevant]
+    # Include templates, language bindings and provenance/version so any
+    # relevant semantic change invalidates the corresponding derived record.
+    payload = [MAPPING_VERSION, {k: CATALOG["operations"][k] for k in CATALOG["shared_operation_ids"]},
+               CATALOG["linguistic_projection"]["version"],
+               CATALOG["language_dictionaries"][language]]
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
