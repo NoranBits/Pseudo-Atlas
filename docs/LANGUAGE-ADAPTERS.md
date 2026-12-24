@@ -24,7 +24,7 @@ Parser identity includes core, grammar, mapping version and source hash on C++/T
 
 The trusted repository registry `pseudo_atlas/parser_registry.json` declares each language, suffix, exact package version, import module/factory and license provenance. Its matching language dictionary remains separate. Add a new grammar only after verifying the exact package license and original notice, recording its SHA-256, official source and language dictionary mapping, and adding fixtures. MIT is the current approved license scope, not an assumption about every Tree-sitter grammar. Other licenses need review. Never install, import or activate a discovered package automatically; no target project controls this manifest.
 
-Run `python -m pseudo_atlas.parser_notices` to regenerate the optional pinned requirements and plaintext notices, and `python -m pseudo_atlas.parser_notices --check` to catch stale outputs. A registry entry is not a claim of full language coverage. Unknown signature styles and incomplete rules remain explicit; validate language-specific semantics separately.
+Run `python -m pseudo_atlas.parser_notices` to regenerate the optional pinned requirements and plaintext notices, and `python -m pseudo_atlas.parser_notices --check` to catch stale outputs. The notices identify package, upstream and original license text without repeating package pins or versioned file names; if the same license text and source remain unchanged, a version-only update does not alter the notice. A registry entry is not a claim of full language coverage. Unknown signature styles and incomplete rules remain explicit; validate language-specific semantics separately.
 
 ## Invocation
 

@@ -58,6 +58,15 @@ class ParserRegistryTests(unittest.TestCase):
         self.assertIn("tree-sitter-fixture==1.2.3", outputs["requirements-parsers.txt"])
         self.assertIn("Synthetic notice fixture", outputs["THIRD_PARTY_NOTICES"])
 
+    def test_notice_unchanged_when_version_only_changes(self):
+        cfg = self.extend()
+        before = render(self.root)
+        cfg["packages"]["tree-sitter-fixture"]["version"] = "1.2.4"
+        (self.root / "pseudo_atlas/parser_registry.json").write_text(json.dumps(cfg))
+        after = render(self.root)
+        self.assertNotEqual(before["requirements-parsers.txt"], after["requirements-parsers.txt"])
+        self.assertEqual(before["THIRD_PARTY_NOTICES"], after["THIRD_PARTY_NOTICES"])
+
     def test_modified_notice_fails(self):
         self.extend()
         (self.root / "LICENSES/fixture-MIT.txt").write_text("changed")

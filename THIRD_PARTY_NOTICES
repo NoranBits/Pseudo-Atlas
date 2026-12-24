@@ -2,9 +2,8 @@ THIRD-PARTY NOTICES
 
 Optional parser dependencies; their original licenses remain unchanged.
 
-tree-sitter 0.25.2 (MIT)
+tree-sitter (MIT)
 https://github.com/tree-sitter/py-tree-sitter
-LICENSES/tree-sitter-0.25.2-MIT.txt
 
 The MIT License (MIT)
 
@@ -28,9 +27,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-tree-sitter-cpp 0.23.4 (MIT)
+tree-sitter-cpp (MIT)
 https://github.com/tree-sitter/tree-sitter-cpp
-LICENSES/tree-sitter-cpp-0.23.4-MIT.txt
 
 The MIT License (MIT)
 
@@ -54,9 +52,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-tree-sitter-typescript 0.23.2 (MIT)
+tree-sitter-typescript (MIT)
 https://github.com/tree-sitter/tree-sitter-typescript
-LICENSES/tree-sitter-typescript-0.23.2-MIT.txt
 
 The MIT License (MIT)
 
