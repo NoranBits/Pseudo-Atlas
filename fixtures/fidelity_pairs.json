@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "purpose": "Paired structural distinctions for the support report. These synthetic snippets must not be executed or treated as semantic or blind reconstruction proof.",
+  "cases": [
+    {
+      "id": "python-augmented-operator",
+      "language": "python",
+      "a": "x += 2\n",
+      "b": "x -= 2\n"
+    },
+    {
+      "id": "python-annotated-type",
+      "language": "python",
+      "a": "x: int = 2\n",
+      "b": "x: float = 2\n"
+    },
+    {
+      "id": "python-except-type",
+      "language": "python",
+      "a": "try:\n    f()\nexcept ValueError:\n    pass\n",
+      "b": "try:\n    f()\nexcept TypeError:\n    pass\n"
+    },
+    {
+      "id": "python-except-alias",
+      "language": "python",
+      "a": "try:\n    f()\nexcept ValueError as exc:\n    pass\n",
+      "b": "try:\n    f()\nexcept ValueError as err:\n    pass\n"
+    },
+    {
+      "id": "python-exception-chaining",
+      "language": "python",
+      "a": "raise ValueError() from x\n",
+      "b": "raise ValueError() from y\n"
+    },
+    {
+      "id": "python-match-pattern",
+      "language": "python",
+      "a": "match x:\n    case 1:\n        f()\n",
+      "b": "match x:\n    case 2:\n        f()\n"
+    },
+    {
+      "id": "python-match-guard",
+      "language": "python",
+      "a": "match x:\n    case 1 if y:\n        f()\n",
+      "b": "match x:\n    case 1 if z:\n        f()\n"
+    },
+    {
+      "id": "python-keyword-argument",
+      "language": "python",
+      "a": "f(x=1)\n",
+      "b": "f(y=1)\n"
+    },
+    {
+      "id": "python-loop-else",
+      "language": "python",
+      "a": "for x in y:\n    f()\nelse:\n    g()\n",
+      "b": "for x in y:\n    f()\nelse:\n    h()\n"
+    },
+    {
+      "id": "cpp-compound-assignment",
+      "language": "cpp",
+      "a": "void f(){ x += 2; }",
+      "b": "void f(){ x -= 2; }"
+    },
+    {
+      "id": "cpp-function-qualifiers",
+      "language": "cpp",
+      "a": "struct A { int f() const { return 1; } };",
+      "b": "struct A { int f() { return 1; } };"
+    },
+    {
+      "id": "cpp-catch-type",
+      "language": "cpp",
+      "a": "void f(){try {g();} catch (int x) {h();}}",
+      "b": "void f(){try {g();} catch (float x) {h();}}"
+    },
+    {
+      "id": "cpp-switch-value",
+      "language": "cpp",
+      "a": "void f(){switch(x){case 1:break;}}",
+      "b": "void f(){switch(x){case 2:break;}}"
+    },
+    {
+      "id": "typescript-compound-assignment",
+      "language": "typescript",
+      "a": "function f(){ x += 2; }",
+      "b": "function f(){ x -= 2; }"
+    },
+    {
+      "id": "typescript-variable-binding",
+      "language": "typescript",
+      "a": "let x = 1;",
+      "b": "const x = 1;"
+    },
+    {
+      "id": "typescript-catch-parameter",
+      "language": "typescript",
+      "a": "try {f();} catch(e) {g();}",
+      "b": "try {f();} catch(err) {g();}"
+    },
+    {
+      "id": "typescript-async-function",
+      "language": "typescript",
+      "a": "function f(){return 1;}",
+      "b": "async function f(){return 1;}"
+    },
+    {
+      "id": "typescript-if-optional-chaining",
+      "language": "typescript",
+      "a": "if(a?.b){f();}",
+      "b": "if(a.b){f();}"
+    },
+    {
+      "id": "tsx-attribute-value",
+      "language": "tsx",
+      "a": "const x = <div a=\"x\" />;",
+      "b": "const x = <div a=\"y\" />;"
+    },
+    {
+      "id": "python-bare-vs-explicit-raise",
+      "language": "python",
+      "a": "raise\n",
+      "b": "raise ValueError\n"
+    },
+    {
+      "id": "python-explicit-cause-suppression",
+      "language": "python",
+      "a": "raise ValueError()\n",
+      "b": "raise ValueError() from None\n"
+    },
+    {
+      "id": "python-exception-group",
+      "language": "python",
+      "a": "try: f()\nexcept ValueError: pass\n",
+      "b": "try: f()\nexcept* ValueError: pass\n"
+    },
+    {
+      "id": "python-relative-import",
+      "language": "python",
+      "a": "from .m import x\n",
+      "b": "from ..m import x\n"
+    },
+    {
+      "id": "python-with-binding",
+      "language": "python",
+      "a": "with f() as x: g()\n",
+      "b": "with f() as y: g()\n"
+    },
+    {
+      "id": "python-yield-delegation",
+      "language": "python",
+      "a": "def f():\n    yield x\n",
+      "b": "def f():\n    yield from x\n"
+    },
+    {
+      "id": "python-slice-bound",
+      "language": "python",
+      "a": "return_value = x[1:3]\n",
+      "b": "return_value = x[1:4]\n"
+    },
+    {
+      "id": "cpp-catch-all",
+      "language": "cpp",
+      "a": "void f(){try {g();} catch (...) {h();}}",
+      "b": "void f(){try {g();} catch (int) {h();}}"
+    },
+    {
+      "id": "cpp-throw-vs-rethrow",
+      "language": "cpp",
+      "a": "void f(){throw 1;}",
+      "b": "void f(){throw;}"
+    },
+    {
+      "id": "cpp-loop-initial-value",
+      "language": "cpp",
+      "a": "void f(){for(int i=1;i<10;i++){g();}}",
+      "b": "void f(){for(int i=2;i<10;i++){g();}}"
+    },
+    {
+      "id": "cpp-loop-step",
+      "language": "cpp",
+      "a": "void f(){for(int i=0;i<10;i++){g();}}",
+      "b": "void f(){for(int i=0;i<10;i+=2){g();}}"
+    },
+    {
+      "id": "cpp-macro-condition",
+      "language": "cpp",
+      "a": "#ifdef X\nint x;\n#endif\n",
+      "b": "#ifndef X\nint x;\n#endif\n"
+    },
+    {
+      "id": "typescript-catch-with-no-binding",
+      "language": "typescript",
+      "a": "try {f();} catch {g();}",
+      "b": "try {f();} catch(e) {g();}"
+    },
+    {
+      "id": "typescript-catch-annotation",
+      "language": "typescript",
+      "a": "try {f();} catch(e: any) {g();}",
+      "b": "try {f();} catch(e: unknown) {g();}"
+    },
+    {
+      "id": "typescript-finally-branch",
+      "language": "typescript",
+      "a": "try {f();} finally {g();}",
+      "b": "try {f();} finally {h();}"
+    },
+    {
+      "id": "typescript-generator-function",
+      "language": "typescript",
+      "a": "function* f(){ yield 1; }",
+      "b": "function f(){ return 1; }"
+    },
+    {
+      "id": "typescript-function-default",
+      "language": "typescript",
+      "a": "function f(x=1){return x;}",
+      "b": "function f(x=2){return x;}"
+    },
+    {
+      "id": "typescript-for-in-of",
+      "language": "typescript",
+      "a": "for(let x in y){f(x);}",
+      "b": "for(let x of y){f(x);}"
+    },
+    {
+      "id": "tsx-child-text",
+      "language": "tsx",
+      "a": "const x = <div>A</div>;",
+      "b": "const x = <div>B</div>"
+    },
+    {
+      "id": "tsx-handler-binding",
+      "language": "tsx",
+      "a": "try {f();} catch(e) {g();}",
+      "b": "try {f();} catch(err) {g();}"
+    },
+    {
+      "id": "typescript-for-await-vs-synchronous",
+      "language": "typescript",
+      "a": "async function f(){for await (const x of y){g(x);}}",
+      "b": "async function f(){for (const x of y){g(x);}}"
+    },
+    {
+      "id": "typescript-lexical-binding-kind",
+      "language": "typescript",
+      "a": "for(let x of y){g(x);}",
+      "b": "for(const x of y){g(x);}"
+    },
+    {
+      "id": "tsx-for-in-of",
+      "language": "tsx",
+      "a": "for(let x in y){g(x);}",
+      "b": "for(let x of y){g(x);}"
+    },
+    {
+      "id": "cpp-range-reference",
+      "language": "cpp",
+      "a": "void f(){for(int& x : y){g(x);}}",
+      "b": "void f(){for(int x : y){g(x);}}"
+    }
+  ]
+}

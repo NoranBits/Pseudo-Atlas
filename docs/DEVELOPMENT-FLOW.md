@@ -55,6 +55,8 @@ The reusable adapter and dictionary improve through accepted evidence from diffe
 
 ## Change-driven maintenance
 
+After an authorized code or dictionary change, regenerate the [support matrix](SUPPORT.md) with `python -m scripts.generate_support_matrix` and verify `--check`. Use `--json` for machine-readable probe results. It reports gaps without repairing them or launching agents.
+
 On an authorized source, dictionary, parser, dependency, license or interface change, compare the pinned baseline and candidate; invalidate only affected records and tests. Preserve unaffected evidence. No periodic AI polling or automatic upgrades.
 
 - Record every new or changed third-party item (including bundled files, tools and non-parser packages) with exact upstream source, version/commit, use mode, actual license/notice and modification/distribution scope in its authoritative dependency or provenance entry. Unknown or incompatible terms block adoption. Reference-only, independently installed and redistributed material are distinct.

@@ -34,6 +34,17 @@ Use a real immutable source commit for reproducible record identity. Output goes
 
 ## Current scope
 
+<!-- BEGIN GENERATED SUPPORT MATRIX -->
+| Language | Paired probes | Distinct | Partial | Information loss | Unavailable |
+|---|---:|---:|---:|---:|---:|
+| python | 16 | 9 | 3 | 4 | 0 |
+| cpp | 10 | 4 | 4 | 2 | 0 |
+| typescript | 13 | 7 | 0 | 6 | 0 |
+| tsx | 4 | 2 | 0 | 2 | 0 |
+<!-- END GENERATED SUPPORT MATRIX -->
+
+See [support and known gaps](docs/SUPPORT.md) for the generated evidence and limitations. These are finite structural probes, not complete language coverage.
+
 Python, C++, TypeScript and TSX structural adapters, dictionary queries, source maps, ordered comments and the local onboarding inventory/controller have isolated regression coverage. `RENDERED_STRUCTURAL_PSEUDOCODE` means the currently rendered slots had no reported gaps; it does not prove complete semantic fidelity. Cross-file symbol resolution, incremental rollups, strict blind reconstruction and persistent host-memory integration remain future work. See the [validation contract](docs/VALIDATION.md#design-to-implementation-fidelity-checks).
 
 ## License

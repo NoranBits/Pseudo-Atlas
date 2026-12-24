@@ -19,6 +19,8 @@ Optional parsers must already be installed at the [registered versions](../pseud
 
 ## Design-to-implementation fidelity checks
 
+See the [generated support and known gaps matrix](SUPPORT.md) for additional paired-source probes against the current converter. It records remaining information loss and explicit partials; use `python -m scripts.generate_support_matrix` to refresh it after changes.
+
 | Case | Expected isolated behavior |
 |---|---|
 | Python stacked decorators | Order of expression evaluation and nested application differ for reversed decorators. Both orders are represented. |
