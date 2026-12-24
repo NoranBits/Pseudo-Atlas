@@ -51,4 +51,4 @@ Next: expand version-matched parser rules and resolve symbols/graph evidence, in
 
 ## License
 
-[Proprietary — all rights reserved](LICENSE). Pseudo Atlas is a private first-party module; no public source license or redistribution grant. The optional MIT parser packages remain separately licensed ([notices](THIRD_PARTY_NOTICES.md)).
+[Business Source License 1.1](LICENSE) · Change Date: 2030-12-24 · Change License: Apache-2.0. [Third-party notices](THIRD_PARTY_NOTICES.md).
