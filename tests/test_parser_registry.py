@@ -29,7 +29,7 @@ class ParserRegistryTests(unittest.TestCase):
         config["packages"]["tree-sitter-fixture"] = {
             "version": "1.2.3", "license": "MIT", "upstream": "https://github.com/example/fixture",
             "notice": "LICENSES/fixture-MIT.txt",
-            "notice_sha256": hashlib.sha256(notice.read_bytes()).hexdigest()}
+            "notice_sha256": hashlib.sha256(notice.read_text(encoding="utf-8").encode("utf-8")).hexdigest()}
         config["adapters"]["fixture"] = {"backend": "tree_sitter", "extensions": [".fixture"],
             "package": "tree-sitter-fixture", "module": "tree_sitter_fixture", "factory": "language",
             "signature_style": "unknown"}
@@ -45,6 +45,15 @@ class ParserRegistryTests(unittest.TestCase):
             "language_specific_operations": {}, "provenance": {}}))
         return config
 
+    def test_requirements_manifest_uses_registry_pins(self):
+        cfg = load_registry(ROOT)
+        order = [cfg["core_package"]] + sorted(set(cfg["packages"]) - {cfg["core_package"]})
+        expected = [f"{name}=={cfg['packages'][name]['version']}" for name in order]
+        actual = [line for line in render()["requirements.txt"].splitlines() if line and not line.startswith("#")]
+        self.assertEqual(actual, expected)
+        self.assertIn("transitive dependency closure is not locked", render()["requirements.txt"])
+        self.assertFalse((ROOT / "requirements-parsers.txt").exists())
+
     def test_existing_generated_outputs(self):
         for path, content in render().items():
             self.assertEqual((ROOT / path).read_text(encoding="utf-8"), content)
@@ -55,7 +64,7 @@ class ParserRegistryTests(unittest.TestCase):
         cfg = load_registry(self.root)
         self.assertEqual(build_converters(cfg)[".fixture"][0], "fixture")
         outputs = render(self.root)
-        self.assertIn("tree-sitter-fixture==1.2.3", outputs["requirements-parsers.txt"])
+        self.assertIn("tree-sitter-fixture==1.2.3", outputs["requirements.txt"])
         self.assertIn("Synthetic notice fixture", outputs["THIRD_PARTY_NOTICES"])
 
     def test_notice_unchanged_when_version_only_changes(self):
@@ -64,7 +73,7 @@ class ParserRegistryTests(unittest.TestCase):
         cfg["packages"]["tree-sitter-fixture"]["version"] = "1.2.4"
         (self.root / "pseudo_atlas/parser_registry.json").write_text(json.dumps(cfg))
         after = render(self.root)
-        self.assertNotEqual(before["requirements-parsers.txt"], after["requirements-parsers.txt"])
+        self.assertNotEqual(before["requirements.txt"], after["requirements.txt"])
         self.assertEqual(before["THIRD_PARTY_NOTICES"], after["THIRD_PARTY_NOTICES"])
 
     def test_modified_notice_fails(self):

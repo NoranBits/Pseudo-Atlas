@@ -1,6 +1,6 @@
 # Validation
 
-The tests in this repository establish **isolated structural behavior**, not universal semantic equivalence or a running host integration. Tested environment for the initial release candidate: Linux x86-64, Python 3.12 and the exact optional parser pins from [requirements-parsers.txt](../requirements-parsers.txt).
+The tests in this repository establish **isolated structural behavior**, not universal semantic equivalence or a running host integration. Tested environment for the initial release candidate: Linux x86-64, Python 3.12 and the exact optional parser pins from [requirements.txt](../requirements.txt).
 
 ## Most recent isolated baseline
 

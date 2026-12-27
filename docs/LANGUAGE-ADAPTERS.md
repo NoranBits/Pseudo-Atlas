@@ -30,7 +30,7 @@ Run `python -m pseudo_atlas.parser_notices` to regenerate the optional pinned re
 
 ```sh
 # Python only works with standard library; install these optional deps for C++/TS.
-python -m pip install -r requirements-parsers.txt
+python -m pip install -r requirements.txt
 python -m pseudo_atlas ./source --project example --revision commit-id --cpp-headers
 python -m unittest discover -s tests -v
 ```

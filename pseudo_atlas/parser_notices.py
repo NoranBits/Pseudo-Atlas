@@ -9,14 +9,14 @@ def render(root=ROOT):
     cfg = load_registry(root)
     packages = cfg["packages"]
     order = [cfg["core_package"]] + sorted(set(packages) - {cfg["core_package"]})
-    requirements = "# Generated from pseudo_atlas/parser_registry.json. Optional local parsers.\n"
+    requirements = "# Generated from pseudo_atlas/parser_registry.json. Optional local parsers.\n# Direct pins only; transitive dependency closure is not locked.\n"
     notices = "THIRD-PARTY NOTICES\n\nOptional parser dependencies; their original licenses remain unchanged.\n"
     for name in order:
         p = packages[name]
         requirements += f"{name}=={p['version']}\n"
         notices += f"\n{name} ({p['license']})\n{p['upstream']}\n"
         notices += "\n" + (root / p["notice"]).read_text(encoding="utf-8").rstrip("\n") + "\n"
-    return {"requirements-parsers.txt": requirements, "THIRD_PARTY_NOTICES": notices}
+    return {"requirements.txt": requirements, "THIRD_PARTY_NOTICES": notices}
 
 
 def main():
