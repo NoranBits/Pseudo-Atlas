@@ -16,7 +16,7 @@ From the repository root with Python 3.10+:
 python -m pseudo_atlas fixtures/base-languages/f.py --project example --revision working-tree --view pseudocode
 python -m pseudo_atlas.dictionary --language python --syntax FunctionDef
 # Optional C++ and TypeScript/TSX parsers (install only if needed):
-python -m pip install -r requirements-parsers.txt
+python -m pip install -r requirements.txt
 python -m pseudo_atlas fixtures/base-languages --project example --revision working-tree --view operations
 python -m unittest discover -s tests -v
 ```
